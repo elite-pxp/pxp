@@ -738,7 +738,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const heroCaption = heroCarousel?.querySelector('[data-hero-caption]');
   const heroStatus = heroCarousel?.querySelector('[data-hero-status]');
   const heroFlyer = heroCarousel?.querySelector('[data-event-slide]');
-  const heroFlyerStart = Date.parse(heroCarousel?.dataset.flyerStart || '');
   const heroFlyerEnd = Date.parse(heroCarousel?.dataset.flyerEnd || '');
   const reducedHeroMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   if (heroCarousel && heroTrack && heroSlides.length) {
@@ -875,7 +874,7 @@ document.addEventListener('DOMContentLoaded', () => {
       scheduleHeroRotation();
     });
 
-    if (!Number.isFinite(heroFlyerStart) || !Number.isFinite(heroFlyerEnd) || Date.now() < heroFlyerStart || Date.now() >= heroFlyerEnd) {
+    if (!Number.isFinite(heroFlyerEnd) || Date.now() >= heroFlyerEnd) {
       removeHeroFlyer();
     }
     if (heroToggle) {
