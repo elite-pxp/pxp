@@ -4,6 +4,15 @@ This file is the human-readable history of user-requested website changes. Git r
 
 ## 2026-11-30
 
+### Highlighted the upcoming Wealth Room University event
+
+- Added a date-aware event badge, subtle one-time highlight, and a **View Event** popup with the supplied flyer and registration link.
+- Visitor-facing location: Events card in the home page pathways section.
+- Validation and deployment: HTML parsing, JavaScript syntax, and diff checks passed; live verification pending.
+- Files: `index.html`, `app-v2.js`, `page-2.css`, `CHANGELOG.md`
+
+## 2026-11-30
+
 ### Enabled autoplay for the Wealth Resources video
 
 - Start the supplied Short automatically with audio enabled when visitors open the Wealth Resources portrait preview.

@@ -452,6 +452,33 @@ document.addEventListener('DOMContentLoaded', () => {
     wealthReelDialog.querySelector('.wealth-reel-card')?.classList.remove('has-video');
   });
 
+  const eventsCard = document.querySelector('.events-pathway');
+  const eventStatus = eventsCard?.querySelector('[data-event-status]');
+  const eventStart = Date.parse(eventsCard?.dataset.eventStart || '');
+  const eventEnd = Date.parse(eventsCard?.dataset.eventEnd || '');
+  if (eventsCard && eventStatus && Number.isFinite(eventStart) && Number.isFinite(eventEnd)) {
+    const now = Date.now();
+    if (now < eventStart) {
+      const daysUntil = Math.ceil((eventStart - now) / 86_400_000);
+      eventsCard.dataset.eventState = 'upcoming';
+      eventStatus.textContent = `${daysUntil} ${daysUntil === 1 ? 'day' : 'days'} away · Dec 9–11`;
+    } else if (now <= eventEnd) {
+      eventsCard.dataset.eventState = 'live';
+      eventStatus.textContent = 'Happening now · Dec 9–11';
+    } else {
+      eventsCard.dataset.eventState = 'ended';
+      eventStatus.textContent = 'Event ended · Dec 9–11';
+    }
+  }
+  const eventFlyerDialog = document.querySelector('#events-modal');
+  const eventFlyerTrigger = document.querySelector('[data-event-open]');
+  const eventFlyer = eventFlyerDialog?.querySelector('img[data-src]');
+  eventFlyerTrigger?.addEventListener('click', () => {
+    if (!eventFlyerDialog) return;
+    if (eventFlyer && !eventFlyer.hasAttribute('src')) eventFlyer.src = eventFlyer.dataset.src;
+    eventFlyerDialog.showModal();
+  });
+
   document.querySelectorAll('[data-shop-modal-close]').forEach(control => control.addEventListener('click', closeShopModal));
   document.querySelectorAll('[data-product-modal-close]').forEach(control => control.addEventListener('click', closeProductModal));
 
