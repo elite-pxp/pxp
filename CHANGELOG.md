@@ -8,7 +8,7 @@ This file is the human-readable history of user-requested website changes. Git r
 
 - Linked the event flyer’s registration button to `www.praywitharchbishop.com`.
 - Visitor-facing location: The Wealth Room University flyer popup on the main page.
-- Validation and deployment: HTML parsing and diff checks passed; deployment pending.
+- Validation and deployment: HTML parsing and diff checks passed; Pages deployment succeeded and the live flyer popup links to `https://www.praywitharchbishop.com/`.
 - Files: `index.html`, `CHANGELOG.md`
 
 ## 2026-11-30
