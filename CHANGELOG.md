@@ -8,7 +8,7 @@ This file is the human-readable history of user-requested website changes. Git r
 
 - The YouTube thumbnail now starts an inline player in the hero card without opening a new tab. Clicking the hero event flyer scrolls to Events and opens the existing event popup.
 - Visitor-facing location: Featured media carousel and Events section on the home page.
-- Validation and deployment: Validation pending; deployment pending.
+- Validation and deployment: JavaScript syntax, HTML parsing, and diff checks passed. Commit `f108329` was pushed to `main` and deployed through GitHub Pages. Live checks confirmed the video player loads inline after clicking the thumbnail and the flyer opens the event popup; the player showed a waiting-for-stream screen during verification, so active playback was not confirmed.
 - Files: `index.html`, `app-v2.js`, `page-2.css`, `CHANGELOG.md`
 
 ## 2026-12-01
