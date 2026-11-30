@@ -8,7 +8,7 @@ This file is the human-readable history of user-requested website changes. Git r
 
 - Removed the decorative slide dots; the hero carousel continues switching automatically every 30 seconds.
 - Visitor-facing location: Featured video and event flyer carousel on the home page.
-- Validation and deployment: JavaScript syntax, HTML parsing, and diff checks pending; deployment pending.
+- Validation and deployment: JavaScript syntax, HTML parsing, and diff checks passed. Commit `8de37a8` was pushed to `main` and deployed; live checks confirmed the dots are gone and the carousel still switches automatically to the event flyer.
 - Files: `index.html`, `app-v2.js`, `page-2.css`, `CHANGELOG.md`
 
 ## 2026-12-01
