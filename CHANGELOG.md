@@ -4,6 +4,15 @@ This file is the human-readable history of user-requested website changes. Git r
 
 ## 2026-11-30
 
+### Enabled autoplay for the Wealth Resources video
+
+- Start the supplied Short automatically, muted, when visitors open the Wealth Resources portrait preview.
+- Visitor-facing location: **Shop by Category → Wealth Resources** on the main page.
+- Validation and deployment: JavaScript syntax and diff checks passed; deployment pending. The Short remains Private on YouTube, so public playback is blocked until its visibility changes.
+- Files: `index.html`, `app-v2.js`, `CHANGELOG.md`
+
+## 2026-11-30
+
 ### Added the Wealth Resources video
 
 - Connected the Reel-sized Wealth Resources preview to the supplied YouTube Short; playback stops when the preview closes.
