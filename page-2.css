@@ -995,11 +995,13 @@ html{scroll-behavior:smooth}
 .hero-carousel-track{display:flex;width:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;touch-action:pan-x pan-y}
 .hero-carousel-track::-webkit-scrollbar{display:none}
 .hero-carousel-slide{flex:0 0 100%;min-width:0;scroll-snap-align:start}
-.hero-carousel-slide>a{position:relative;display:block;width:100%;aspect-ratio:16/9;overflow:hidden;background:#101010}
+.hero-carousel-slide>a,.hero-carousel-slide>button{position:relative;display:block;width:100%;aspect-ratio:16/9;overflow:hidden;background:#101010}
+.hero-carousel-slide>button{padding:0;border:0;cursor:pointer;text-align:left}
+.hero-carousel-slide>.hero-youtube-player{display:block;width:100%;min-height:200px;aspect-ratio:16/9;border:0;background:#101010}
 .hero-carousel-slide img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center}
 .hero-video-panel .hero-video-play-icon{position:absolute;inset:50% auto auto 50%;display:grid!important;width:68px;height:48px;place-items:center;transform:translate(-50%,-50%);border-radius:14px;background:#e62117;color:#fff;font:700 25px/1 var(--sans);padding:0!important;letter-spacing:0!important;text-transform:none}
 .hero-youtube-preview:hover .hero-video-play-icon,.hero-youtube-preview:focus-visible .hero-video-play-icon{background:#c91d14}
-.hero-carousel-slide>a:focus-visible{outline:3px solid #e4b34e;outline-offset:-4px}
+.hero-carousel-slide>a:focus-visible,.hero-carousel-slide>button:focus-visible{outline:3px solid #e4b34e;outline-offset:-4px}
 .hero-carousel-footer{display:flex;min-height:42px;align-items:center;gap:6px;padding:4px 7px 4px 12px;background:#fffaf0}
 .hero-video-panel .hero-feature-caption{flex:1;min-width:0;overflow:hidden;padding:4px 4px 4px 0;color:#b98a32;font:600 10px/1.2 var(--sans);letter-spacing:.07em;text-overflow:ellipsis;text-transform:uppercase;white-space:nowrap}
 .hero-carousel-markers{display:flex;align-items:center;gap:5px;margin-left:auto}

@@ -4,6 +4,15 @@ This file is the human-readable history of user-requested website changes. Git r
 
 ## 2026-12-01
 
+### Embedded the hero video and linked the flyer to Events
+
+- The YouTube thumbnail now starts an inline player in the hero card without opening a new tab. Clicking the hero event flyer scrolls to Events and opens the existing event popup.
+- Visitor-facing location: Featured media carousel and Events section on the home page.
+- Validation and deployment: Validation pending; deployment pending.
+- Files: `index.html`, `app-v2.js`, `page-2.css`, `CHANGELOG.md`
+
+## 2026-12-01
+
 ### Removed the hero carousel pause button
 
 - Removed the visible pause and slide selection controls; the YouTube thumbnail and event flyer continue to rotate automatically, with dots showing the active slide.

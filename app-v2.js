@@ -473,10 +473,17 @@ document.addEventListener('DOMContentLoaded', () => {
   const eventFlyerDialog = document.querySelector('#events-modal');
   const eventFlyerTrigger = document.querySelector('[data-event-open]');
   const eventFlyer = eventFlyerDialog?.querySelector('img[data-src]');
-  eventFlyerTrigger?.addEventListener('click', () => {
+  const openEventFlyer = () => {
     if (!eventFlyerDialog) return;
     if (eventFlyer && !eventFlyer.hasAttribute('src')) eventFlyer.src = eventFlyer.dataset.src;
     eventFlyerDialog.showModal();
+  };
+  eventFlyerTrigger?.addEventListener('click', openEventFlyer);
+  document.querySelector('[data-hero-event-open]')?.addEventListener('click', event => {
+    event.preventDefault();
+    eventsCard?.scrollIntoView({behavior: 'instant', block: 'center'});
+    eventFlyerTrigger?.focus();
+    openEventFlyer();
   });
   const eventCalendarDialog = document.querySelector('#events-calendar-modal');
   document.querySelector('[data-event-calendar-open]')?.addEventListener('click', () => eventCalendarDialog?.showModal());
@@ -735,7 +742,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const heroCarousel = document.querySelector('[data-hero-carousel]');
   const heroTrack = heroCarousel?.querySelector('[data-hero-track]');
   let heroSlides = [...(heroTrack?.querySelectorAll('[data-hero-slide]') || [])];
-  const heroVideoLink = heroCarousel?.querySelector('[data-hero-video-link]');
+  const heroVideoTrigger = heroCarousel?.querySelector('[data-hero-video-trigger]');
+  let heroVideoId = heroVideoTrigger?.dataset.videoId || '';
   const heroVideoImage = heroCarousel?.querySelector('[data-hero-video-image]');
   const heroCaption = heroCarousel?.querySelector('[data-hero-caption]');
   const heroStatus = heroCarousel?.querySelector('[data-hero-status]');
@@ -749,6 +757,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let heroRotationTimer;
     let heroInteraction = false;
     let heroRotationPaused = reducedHeroMotion.matches;
+    let heroVideoActive = false;
     let heroAnnounceOnScroll = false;
 
     const renderHeroSlide = (index, announce = false) => {
@@ -796,7 +805,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const scheduleHeroRotation = () => {
       stopHeroRotation();
-      if (heroRotationPaused || heroInteraction || document.hidden || heroSlides.length < 2) return;
+      if (heroRotationPaused || heroInteraction || heroVideoActive || document.hidden || heroSlides.length < 2) return;
       heroRotationTimer = window.setTimeout(() => {
         if (Number.isFinite(heroFlyerEnd) && Date.now() >= heroFlyerEnd) {
           removeHeroFlyer();
@@ -812,6 +821,22 @@ document.addEventListener('DOMContentLoaded', () => {
       const index = Math.max(0, Math.min(heroSlides.length - 1, Math.round(heroTrack.scrollLeft / heroTrack.clientWidth)));
       renderHeroSlide(index, announce);
     };
+
+    heroVideoTrigger?.addEventListener('click', () => {
+      if (!heroVideoId || !heroVideoTrigger.isConnected) return;
+      heroVideoActive = true;
+      stopHeroRotation();
+      const player = document.createElement('iframe');
+      player.className = 'hero-youtube-player';
+      player.width = '560';
+      player.height = '315';
+      player.title = heroVideoTrigger.getAttribute('aria-label') || 'Powered by Prayer YouTube video';
+      player.src = `https://www.youtube.com/embed/${encodeURIComponent(heroVideoId)}?autoplay=1&playsinline=1&rel=0&origin=${encodeURIComponent(window.location.origin)}`;
+      player.referrerPolicy = 'strict-origin-when-cross-origin';
+      player.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      player.allowFullscreen = true;
+      heroVideoTrigger.replaceWith(player);
+    });
 
     heroCarousel.addEventListener('mouseenter', () => { heroInteraction = true; stopHeroRotation(); });
     heroCarousel.addEventListener('mouseleave', () => { heroInteraction = false; scheduleHeroRotation(); });
@@ -858,8 +883,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  /* ---- Keep the featured YouTube thumbnail current without embedding a player ---- */
-  if (heroVideoLink && heroVideoImage) {
+  /* ---- Keep the featured YouTube thumbnail current ---- */
+  if (heroVideoTrigger && heroVideoImage) {
     const ytApiKey = '[REDACTED-GOOGLE-API-KEY]';
     const uploadsPlaylistId = 'UU1qFfHXbdgzy188ILJFw68Q';
     fetch('https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&playlistId=' + uploadsPlaylistId + '&maxResults=5&key=' + ytApiKey)
@@ -872,8 +897,9 @@ document.addEventListener('DOMContentLoaded', () => {
           if (title.toLowerCase().includes('#shorts')) continue;
           var videoId = item.snippet.resourceId ? item.snippet.resourceId.videoId : null;
           if (videoId) {
-            heroVideoLink.href = 'https://www.youtube.com/watch?v=' + encodeURIComponent(videoId);
-            heroVideoLink.setAttribute('aria-label', 'Watch ' + title + ' on YouTube');
+            heroVideoId = videoId;
+            heroVideoTrigger.dataset.videoId = videoId;
+            heroVideoTrigger.setAttribute('aria-label', 'Play ' + title + ' here');
             heroVideoImage.src = item.snippet.thumbnails?.high?.url || item.snippet.thumbnails?.medium?.url || 'https://img.youtube.com/vi/' + videoId + '/hqdefault.jpg';
             heroVideoImage.alt = title + ' video thumbnail';
             var dateEl = document.querySelector('[data-hero-slide]:first-child');
