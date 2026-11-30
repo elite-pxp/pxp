@@ -8,7 +8,7 @@ This file is the human-readable history of user-requested website changes. Git r
 
 - Added a date-aware event badge, subtle one-time highlight, and a **View Event** popup with the supplied flyer and registration link.
 - Visitor-facing location: Events card in the home page pathways section.
-- Validation and deployment: HTML parsing, JavaScript syntax, and diff checks passed; live verification pending.
+- Validation and deployment: HTML parsing, JavaScript syntax, and diff checks passed; GitHub Pages deployment succeeded and the flyer popup works at `/index.html`. The root URL `/` is still serving its cached previous page.
 - Files: `index.html`, `app-v2.js`, `page-2.css`, `CHANGELOG.md`
 
 ## 2026-11-30
