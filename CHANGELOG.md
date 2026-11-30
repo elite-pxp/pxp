@@ -8,7 +8,7 @@ This file is the human-readable history of user-requested website changes. Git r
 
 - Connected the Reel-sized Wealth Resources preview to the supplied YouTube Short; playback stops when the preview closes.
 - Visitor-facing location: **Shop by Category → Wealth Resources** on the main page.
-- Validation and deployment: HTML parsing, JavaScript syntax, and diff checks passed; deployment pending.
+- Validation and deployment: HTML parsing, JavaScript syntax, and diff checks passed; pushed to `main` and verified in the live portrait preview. YouTube marks this Short private, so public playback remains blocked until its visibility changes.
 - Files: `index.html`, `app-v2.js`, `page-2.css`, `CHANGELOG.md`
 
 ## 2026-11-30
