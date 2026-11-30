@@ -981,10 +981,18 @@ html{scroll-behavior:smooth}
 .events-calendar-header h1{margin:0;color:#174432;font:600 clamp(26px,4vw,34px)/1.1 var(--serif)}
 .event-calendar-close{display:grid;width:38px;height:38px;place-items:center;border:1px solid rgba(207,157,59,.85);border-radius:50%;background:#063d2d;color:#fffaf0;cursor:pointer;font:300 26px/1 var(--sans)}
 .event-calendar-close:focus-visible{outline:3px solid #c99a3f;outline-offset:3px}
-.events-calendar-list{display:grid;gap:0;margin:0;padding:0;list-style:none}
-.events-calendar-list li{display:grid;grid-template-columns:minmax(145px,.8fr) minmax(0,1.2fr);gap:12px;padding:15px 0;border-bottom:1px solid #e8dcc4;font:14px/1.45 var(--sans)}
-.events-calendar-list time{color:#8d651f;font-weight:700}
-@media(max-width:460px){.events-calendar-list li{grid-template-columns:1fr;gap:4px}}
+.events-month-table{width:100%;border-collapse:collapse;table-layout:fixed;font:12px/1.35 var(--sans)}
+.events-month-table caption{padding:0 0 10px;color:#174432;text-align:left;font:600 20px/1.2 var(--serif)}
+.events-month-table th{padding:7px 2px;border-bottom:1px solid #d9c8a5;color:#8d651f;font-size:10px;text-align:center}
+.events-month-table td{border-bottom:1px solid #e8dcc4;vertical-align:top}
+.events-month-table .calendar-days td{height:44px;padding:6px}
+.events-month-table .calendar-days time{color:#174432;font-weight:700}
+.events-month-table .calendar-events td{padding:4px 3px;border-bottom:0}
+.events-month-table .outside-month{background:#f8f2e7}
+.calendar-event{display:grid;gap:3px;min-inline-size:0;padding:6px;border-left:2px solid #c99a3f;border-radius:4px;background:#e6f0e9;color:#174432;font-size:10px;overflow-wrap:anywhere}
+.calendar-event time{color:#8d651f;font-size:9px;font-weight:700}
+.wealth-event{background:#f5ead3}
+@media(max-width:460px){.events-calendar-dialog{padding:18px 14px}.events-month-table{font-size:10px}.events-month-table .calendar-days td{height:34px;padding:4px 3px}.events-month-table .calendar-events td{padding:3px 2px}.calendar-event{padding:4px 3px;font-size:8px}.calendar-event time{font-size:8px}}
 @media(max-width:720px){.events-pathway{height:auto!important;min-height:186px!important}.event-flyer-panel{grid-template-columns:1fr}.event-flyer-panel>img{height:auto;max-height:58dvh;min-height:0;aspect-ratio:4/3}.event-flyer-copy{padding:22px 24px 26px}.event-flyer-copy h1{font-size:30px}.event-flyer-close{top:10px;right:10px}}
 @media(prefers-reduced-motion:no-preference){.events-pathway[data-event-state="upcoming"] .event-status{animation:event-status-arrive .85s ease-out .25s both}}
 @keyframes event-status-arrive{0%{opacity:0;transform:translateY(5px)}100%{opacity:1;transform:translateY(0)}}

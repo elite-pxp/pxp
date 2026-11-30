@@ -4,6 +4,15 @@ This file is the human-readable history of user-requested website changes. Git r
 
 ## 2026-12-01
 
+### Changed the event popup to a December calendar view
+
+- Replaced the date-and-title list with a December 2026 month grid. The 7M Synergy conference spans December 9–11, and The Wealth Room University remains on December 11.
+- Visitor-facing location: Home page Events card → event popup → full calendar.
+- Validation and deployment: HTML parsing and diff checks passed; the local visual preview was blocked by browser policy; deployment pending.
+- Files: `index.html`, `page-2.css`, `CHANGELOG.md`
+
+## 2026-12-01
+
 ### Added the 7M Synergy conference to the calendar
 
 - Added the conference title and December 9–11, 2026 date range to the full calendar.
