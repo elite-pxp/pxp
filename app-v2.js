@@ -744,7 +744,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const reducedHeroMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   if (heroCarousel && heroTrack && heroSlides.length) {
     const heroMarkers = [...heroCarousel.querySelectorAll('[data-hero-marker]')];
-    const heroToggle = heroCarousel.querySelector('[data-hero-toggle]');
     let heroActiveIndex = 0;
     let heroScrollTimer;
     let heroRotationTimer;
@@ -789,7 +788,6 @@ document.addEventListener('DOMContentLoaded', () => {
       heroSlides = [...heroTrack.querySelectorAll('[data-hero-slide]')];
       heroSlides.forEach((slide, index) => slide.setAttribute('aria-label', `${index + 1} of ${heroSlides.length}`));
       heroCarousel.querySelector('[data-hero-marker="1"]')?.remove();
-      heroToggle.hidden = true;
       heroCarousel.querySelector('.hero-carousel-markers')?.setAttribute('hidden', '');
       renderHeroSlide(0);
       heroTrack.scrollTo({ left: 0, behavior: 'instant' });
@@ -815,16 +813,6 @@ document.addEventListener('DOMContentLoaded', () => {
       renderHeroSlide(index, announce);
     };
 
-    heroMarkers.forEach(marker => marker.addEventListener('click', () => {
-      goToHeroSlide(Number(marker.dataset.heroMarker), true);
-      scheduleHeroRotation();
-    }));
-    heroToggle?.addEventListener('click', () => {
-      heroRotationPaused = !heroRotationPaused;
-      heroToggle.setAttribute('aria-label', `${heroRotationPaused ? 'Resume' : 'Pause'} automatic slide rotation`);
-      heroToggle.textContent = heroRotationPaused ? 'Play' : 'Pause';
-      scheduleHeroRotation();
-    });
     heroCarousel.addEventListener('mouseenter', () => { heroInteraction = true; stopHeroRotation(); });
     heroCarousel.addEventListener('mouseleave', () => { heroInteraction = false; scheduleHeroRotation(); });
     heroCarousel.addEventListener('focusin', () => { heroInteraction = true; stopHeroRotation(); });
@@ -857,19 +845,11 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     reducedHeroMotion.addEventListener('change', event => {
       heroRotationPaused = event.matches;
-      if (heroToggle) {
-        heroToggle.setAttribute('aria-label', `${heroRotationPaused ? 'Resume' : 'Pause'} automatic slide rotation`);
-        heroToggle.textContent = heroRotationPaused ? 'Play' : 'Pause';
-      }
       scheduleHeroRotation();
     });
 
     if (!Number.isFinite(heroFlyerEnd) || Date.now() >= heroFlyerEnd) {
       removeHeroFlyer();
-    }
-    if (heroToggle) {
-      heroToggle.setAttribute('aria-label', `${heroRotationPaused ? 'Resume' : 'Pause'} automatic slide rotation`);
-      heroToggle.textContent = heroRotationPaused ? 'Play' : 'Pause';
     }
     renderHeroSlide(0);
     scheduleHeroRotation();

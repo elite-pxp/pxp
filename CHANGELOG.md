@@ -4,6 +4,15 @@ This file is the human-readable history of user-requested website changes. Git r
 
 ## 2026-12-01
 
+### Removed the hero carousel pause button
+
+- Removed the visible pause and slide selection controls; the YouTube thumbnail and event flyer continue to rotate automatically, with dots showing the active slide.
+- Visitor-facing location: Featured video and event flyer carousel on the home page.
+- Validation and deployment: Validation pending; deployment pending.
+- Files: `index.html`, `app-v2.js`, `page-2.css`, `CHANGELOG.md`
+
+## 2026-12-01
+
 ### Aligned the hero carousel thumbnail
 
 - Corrected the 16:9 thumbnail crop to remove the black band and removed the previous/next arrows; the slides continue to rotate automatically.
