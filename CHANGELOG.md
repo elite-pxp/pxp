@@ -8,7 +8,7 @@ This file is the human-readable history of user-requested website changes. Git r
 
 - Replaced the event popup flyer and updated the event card, countdown window, and flyer details to December 11, 2026, 10:00 AM–2:00 PM.
 - Visitor-facing locations: Events card and **View Event** popup on the home page.
-- Validation and deployment: HTML parsing, JavaScript syntax, and diff checks passed; GitHub Pages deployment pending.
+- Validation and deployment: HTML parsing, JavaScript syntax, and diff checks passed; the update was pushed to `main`, GitHub Pages deployed commit `433c1d7`, and the live Events card and popup were verified with the new flyer loaded.
 - Files: `index.html`, `app-v2.js`, `CHANGELOG.md`
 
 ## 2026-11-30
