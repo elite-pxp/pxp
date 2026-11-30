@@ -8,7 +8,7 @@ This file is the human-readable history of user-requested website changes. Git r
 
 - Start the supplied Short automatically with audio enabled when visitors open the Wealth Resources portrait preview.
 - Visitor-facing location: **Shop by Category → Wealth Resources** on the main page.
-- Validation and deployment: JavaScript syntax and diff checks passed; deployment pending. The embed requests autoplay with sound, though browser autoplay rules may require a tap. The Short is Private on YouTube, which blocks public playback until its visibility changes.
+- Validation and deployment: JavaScript syntax and diff checks passed; pushed to `main` and verified the live embed requests autoplay with sound enabled. Browser autoplay rules may still require a tap, and YouTube blocks public playback while the Short is Private.
 - Files: `index.html`, `app-v2.js`, `CHANGELOG.md`
 
 ## 2026-11-30
