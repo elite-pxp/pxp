@@ -430,6 +430,15 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  const wealthReelTrigger = document.querySelector('.wealth-reel-trigger');
+  const wealthReelDialog = document.querySelector('#wealth-reel-dialog');
+  wealthReelTrigger?.addEventListener('click', () => wealthReelDialog?.showModal());
+  wealthReelTrigger?.addEventListener('keydown', event => {
+    if (event.key !== 'Enter' && event.key !== ' ') return;
+    event.preventDefault();
+    wealthReelDialog?.showModal();
+  });
+
   document.querySelectorAll('[data-shop-modal-close]').forEach(control => control.addEventListener('click', closeShopModal));
   document.querySelectorAll('[data-product-modal-close]').forEach(control => control.addEventListener('click', closeProductModal));
 

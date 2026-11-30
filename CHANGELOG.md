@@ -4,6 +4,15 @@ This file is the human-readable history of user-requested website changes. Git r
 
 ## 2026-11-30
 
+### Added a Reel-sized Wealth Resources preview
+
+- Made the Wealth Resources **Coming Soon** card open an accessible, portrait preview ready for its future video link.
+- Visitor-facing location: **Shop by Category → Wealth Resources** on the main page.
+- Validation and deployment: HTML parsing, JavaScript syntax, and diff checks passed; live deployment and verification pending.
+- Files: `index.html`, `app-v2.js`, `page-2.css`, `CHANGELOG.md`
+
+## 2026-11-30
+
 ### Replaced the December REVIEW cover
 
 - Set the December carousel cover to the supplied “Remember What God Started” artwork.
