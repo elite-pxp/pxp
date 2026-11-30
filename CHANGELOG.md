@@ -4,6 +4,15 @@ This file is the human-readable history of user-requested website changes. Git r
 
 ## 2026-12-01
 
+### Added the 7M Synergy conference to the calendar
+
+- Added the conference title and December 9–11, 2026 date range to the full calendar.
+- Visitor-facing location: Home page Events card → event popup → full calendar.
+- Validation and deployment: HTML parsing and diff checks passed; deployment pending.
+- Files: `index.html`, `CHANGELOG.md`
+
+## 2026-12-01
+
 ### Embedded the hero video and linked the flyer to Events
 
 - The YouTube thumbnail now starts an inline player in the hero card without opening a new tab. Clicking the hero event flyer scrolls to Events and opens the existing event popup.
