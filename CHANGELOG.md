@@ -2,6 +2,15 @@
 
 This file is the human-readable history of user-requested website changes. Git remains the complete technical history. New entries are added at the top and use Asia/Manila dates.
 
+## 2026-11-30
+
+### Replaced the December REVIEW cover
+
+- Set the December carousel cover to the supplied “Remember What God Started” artwork.
+- Visitor-facing location: monthly series carousel on the main page.
+- Validation and deployment: HTML diff reviewed; deployment and live verification pending. December remains marked Coming Soon until its YouTube/live and matching Google Drive study-note links are supplied.
+- Files: `index.html`, `CHANGELOG.md`
+
 ## 2026-11-03
 
 ### Replaced the November 3 Superfan study-note file
