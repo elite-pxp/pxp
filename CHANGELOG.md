@@ -8,7 +8,7 @@ This file is the human-readable history of user-requested website changes. Git r
 
 - Kept the aligned month grid, marked event dates inside their date cells, and moved full event titles and dates into a clear list below the grid.
 - Visitor-facing location: Home page Events card → event popup → full calendar.
-- Validation and deployment: HTML parsing and diff checks pending; deployment pending.
+- Validation and deployment: HTML parsing and diff checks passed. Commit `c85a97b` was pushed to `main` and deployed; the live popup was visually verified with aligned week rows, date markers, and the two event entries below the grid.
 - Files: `index.html`, `page-2.css`, `CHANGELOG.md`
 
 ## 2026-12-01
