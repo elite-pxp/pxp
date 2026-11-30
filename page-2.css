@@ -53,6 +53,7 @@ footer{background:var(--deep);color:#fff7e5}.values{padding:18px clamp(28px,4vw,
   width:100%;
   min-width:0;
   padding-inline:10px;
+  border-bottom:3px solid #c99a3f;
   background:var(--paper);
   color:var(--green);
   box-shadow:0 8px 18px rgba(6,61,45,.11);

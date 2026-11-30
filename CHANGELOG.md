@@ -4,6 +4,15 @@ This file is the human-readable history of user-requested website changes. Git r
 
 ## 2026-12-01
 
+### Added a gold accent to the hero action buttons
+
+- Added a slightly thicker gold bottom edge to the Donate, CashApp, and Prayer Request buttons for a more polished finish.
+- Visitor-facing location: Home page hero action buttons.
+- Validation and deployment: HTML parsing and diff checks pending; deployment pending.
+- Files: `index.html`, `page-2.css`, `CHANGELOG.md`
+
+## 2026-12-01
+
 ### Simplified the December calendar layout
 
 - Kept the aligned month grid, marked event dates inside their date cells, and moved full event titles and dates into a clear list below the grid.
