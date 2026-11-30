@@ -744,8 +744,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const reducedHeroMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   if (heroCarousel && heroTrack && heroSlides.length) {
     const heroMarkers = [...heroCarousel.querySelectorAll('[data-hero-marker]')];
-    const heroPrevious = heroCarousel.querySelector('[data-hero-previous]');
-    const heroNext = heroCarousel.querySelector('[data-hero-next]');
     const heroToggle = heroCarousel.querySelector('[data-hero-toggle]');
     let heroActiveIndex = 0;
     let heroScrollTimer;
@@ -791,9 +789,7 @@ document.addEventListener('DOMContentLoaded', () => {
       heroSlides = [...heroTrack.querySelectorAll('[data-hero-slide]')];
       heroSlides.forEach((slide, index) => slide.setAttribute('aria-label', `${index + 1} of ${heroSlides.length}`));
       heroCarousel.querySelector('[data-hero-marker="1"]')?.remove();
-      heroPrevious.hidden = true;
       heroToggle.hidden = true;
-      heroNext.hidden = true;
       heroCarousel.querySelector('.hero-carousel-markers')?.setAttribute('hidden', '');
       renderHeroSlide(0);
       heroTrack.scrollTo({ left: 0, behavior: 'instant' });
@@ -819,14 +815,6 @@ document.addEventListener('DOMContentLoaded', () => {
       renderHeroSlide(index, announce);
     };
 
-    heroPrevious?.addEventListener('click', () => {
-      goToHeroSlide(heroActiveIndex - 1, true);
-      scheduleHeroRotation();
-    });
-    heroNext?.addEventListener('click', () => {
-      goToHeroSlide(heroActiveIndex + 1, true);
-      scheduleHeroRotation();
-    });
     heroMarkers.forEach(marker => marker.addEventListener('click', () => {
       goToHeroSlide(Number(marker.dataset.heroMarker), true);
       scheduleHeroRotation();

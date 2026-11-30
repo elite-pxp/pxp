@@ -4,6 +4,15 @@ This file is the human-readable history of user-requested website changes. Git r
 
 ## 2026-12-01
 
+### Aligned the hero carousel thumbnail
+
+- Corrected the 16:9 thumbnail crop to remove the black band and removed the previous/next arrows; the slides continue to rotate automatically.
+- Visitor-facing location: Featured video and event flyer carousel on the home page.
+- Validation and deployment: Validation pending; deployment pending.
+- Files: `index.html`, `app-v2.js`, `page-2.css`, `CHANGELOG.md`
+
+## 2026-12-01
+
 ### Added a full event calendar link
 
 - Added a simple calendar popup below the event registration link, listing December 11, 2026 and The Wealth Room University. Additional itinerary items can be added when provided.
