@@ -729,9 +729,168 @@ document.addEventListener('DOMContentLoaded', () => {
     updateScrollHints();
   }
 
-  /* ---- Hero video: fetch latest upload via YouTube Data API ---- */
-  const heroIframe = document.querySelector('.hero-video-panel iframe');
-  if (heroIframe) {
+  /* ---- Featured hero carousel: latest YouTube upload and dated event flyer ---- */
+  const heroCarousel = document.querySelector('[data-hero-carousel]');
+  const heroTrack = heroCarousel?.querySelector('[data-hero-track]');
+  let heroSlides = [...(heroTrack?.querySelectorAll('[data-hero-slide]') || [])];
+  const heroVideoLink = heroCarousel?.querySelector('[data-hero-video-link]');
+  const heroVideoImage = heroCarousel?.querySelector('[data-hero-video-image]');
+  const heroCaption = heroCarousel?.querySelector('[data-hero-caption]');
+  const heroStatus = heroCarousel?.querySelector('[data-hero-status]');
+  const heroFlyer = heroCarousel?.querySelector('[data-event-slide]');
+  const heroFlyerStart = Date.parse(heroCarousel?.dataset.flyerStart || '');
+  const heroFlyerEnd = Date.parse(heroCarousel?.dataset.flyerEnd || '');
+  const reducedHeroMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (heroCarousel && heroTrack && heroSlides.length) {
+    const heroMarkers = [...heroCarousel.querySelectorAll('[data-hero-marker]')];
+    const heroPrevious = heroCarousel.querySelector('[data-hero-previous]');
+    const heroNext = heroCarousel.querySelector('[data-hero-next]');
+    const heroToggle = heroCarousel.querySelector('[data-hero-toggle]');
+    let heroActiveIndex = 0;
+    let heroScrollTimer;
+    let heroRotationTimer;
+    let heroInteraction = false;
+    let heroRotationPaused = reducedHeroMotion.matches;
+    let heroAnnounceOnScroll = false;
+
+    const renderHeroSlide = (index, announce = false) => {
+      heroActiveIndex = index;
+      const slide = heroSlides[index];
+      if (!slide) return;
+      heroCaption.textContent = slide.dataset.caption || `Featured slide ${index + 1}`;
+      heroMarkers.forEach((marker, markerIndex) => {
+        marker.hidden = markerIndex >= heroSlides.length;
+        if (markerIndex < heroSlides.length) {
+          if (markerIndex === index) marker.setAttribute('aria-current', 'true');
+          else marker.removeAttribute('aria-current');
+        }
+      });
+      if (announce) heroStatus.textContent = `Slide ${index + 1} of ${heroSlides.length}: ${slide.dataset.caption || ''}`;
+    };
+
+    const goToHeroSlide = (index, announce = false) => {
+      const nextIndex = (index + heroSlides.length) % heroSlides.length;
+      const slide = heroSlides[nextIndex];
+      if (!slide) return;
+      renderHeroSlide(nextIndex, announce);
+      heroTrack.scrollTo({
+        left: slide.offsetLeft - heroTrack.offsetLeft,
+        behavior: reducedHeroMotion.matches ? 'instant' : 'smooth'
+      });
+    };
+
+    const stopHeroRotation = () => {
+      window.clearTimeout(heroRotationTimer);
+      heroRotationTimer = undefined;
+    };
+
+    const removeHeroFlyer = () => {
+      if (!heroFlyer?.isConnected) return;
+      heroFlyer.remove();
+      heroSlides = [...heroTrack.querySelectorAll('[data-hero-slide]')];
+      heroSlides.forEach((slide, index) => slide.setAttribute('aria-label', `${index + 1} of ${heroSlides.length}`));
+      heroCarousel.querySelector('[data-hero-marker="1"]')?.remove();
+      heroPrevious.hidden = true;
+      heroToggle.hidden = true;
+      heroNext.hidden = true;
+      heroCarousel.querySelector('.hero-carousel-markers')?.setAttribute('hidden', '');
+      renderHeroSlide(0);
+      heroTrack.scrollTo({ left: 0, behavior: 'instant' });
+      stopHeroRotation();
+    };
+
+    const scheduleHeroRotation = () => {
+      stopHeroRotation();
+      if (heroRotationPaused || heroInteraction || document.hidden || heroSlides.length < 2) return;
+      heroRotationTimer = window.setTimeout(() => {
+        if (Number.isFinite(heroFlyerEnd) && Date.now() >= heroFlyerEnd) {
+          removeHeroFlyer();
+          return;
+        }
+        goToHeroSlide(heroActiveIndex + 1);
+        scheduleHeroRotation();
+      }, 30_000);
+    };
+
+    const updateHeroFromScroll = (announce = false) => {
+      if (!heroSlides.length) return;
+      const index = Math.max(0, Math.min(heroSlides.length - 1, Math.round(heroTrack.scrollLeft / heroTrack.clientWidth)));
+      renderHeroSlide(index, announce);
+    };
+
+    heroPrevious?.addEventListener('click', () => {
+      goToHeroSlide(heroActiveIndex - 1, true);
+      scheduleHeroRotation();
+    });
+    heroNext?.addEventListener('click', () => {
+      goToHeroSlide(heroActiveIndex + 1, true);
+      scheduleHeroRotation();
+    });
+    heroMarkers.forEach(marker => marker.addEventListener('click', () => {
+      goToHeroSlide(Number(marker.dataset.heroMarker), true);
+      scheduleHeroRotation();
+    }));
+    heroToggle?.addEventListener('click', () => {
+      heroRotationPaused = !heroRotationPaused;
+      heroToggle.setAttribute('aria-label', `${heroRotationPaused ? 'Resume' : 'Pause'} automatic slide rotation`);
+      heroToggle.textContent = heroRotationPaused ? 'Play' : 'Pause';
+      scheduleHeroRotation();
+    });
+    heroCarousel.addEventListener('mouseenter', () => { heroInteraction = true; stopHeroRotation(); });
+    heroCarousel.addEventListener('mouseleave', () => { heroInteraction = false; scheduleHeroRotation(); });
+    heroCarousel.addEventListener('focusin', () => { heroInteraction = true; stopHeroRotation(); });
+    heroCarousel.addEventListener('focusout', event => {
+      if (!heroCarousel.contains(event.relatedTarget)) {
+        heroInteraction = false;
+        scheduleHeroRotation();
+      }
+    });
+    heroTrack.addEventListener('scroll', () => {
+      window.clearTimeout(heroScrollTimer);
+      heroScrollTimer = window.setTimeout(() => {
+        updateHeroFromScroll(heroAnnounceOnScroll);
+        heroAnnounceOnScroll = false;
+        scheduleHeroRotation();
+      }, 120);
+    }, { passive: true });
+    heroTrack.addEventListener('pointerdown', () => { heroAnnounceOnScroll = true; }, { passive: true });
+    heroTrack.addEventListener('keydown', event => {
+      if (['ArrowLeft', 'ArrowRight', 'PageUp', 'PageDown', 'Home', 'End'].includes(event.key)) heroAnnounceOnScroll = true;
+    });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) stopHeroRotation();
+      else {
+        if (Number.isFinite(heroFlyerEnd) && Date.now() >= heroFlyerEnd) {
+          removeHeroFlyer();
+        }
+        scheduleHeroRotation();
+      }
+    });
+    reducedHeroMotion.addEventListener('change', event => {
+      heroRotationPaused = event.matches;
+      if (heroToggle) {
+        heroToggle.setAttribute('aria-label', `${heroRotationPaused ? 'Resume' : 'Pause'} automatic slide rotation`);
+        heroToggle.textContent = heroRotationPaused ? 'Play' : 'Pause';
+      }
+      scheduleHeroRotation();
+    });
+
+    if (!Number.isFinite(heroFlyerStart) || !Number.isFinite(heroFlyerEnd) || Date.now() < heroFlyerStart || Date.now() >= heroFlyerEnd) {
+      removeHeroFlyer();
+    }
+    if (heroToggle) {
+      heroToggle.setAttribute('aria-label', `${heroRotationPaused ? 'Resume' : 'Pause'} automatic slide rotation`);
+      heroToggle.textContent = heroRotationPaused ? 'Play' : 'Pause';
+    }
+    renderHeroSlide(0);
+    scheduleHeroRotation();
+    if (Number.isFinite(heroFlyerEnd) && Date.now() < heroFlyerEnd) {
+      window.setTimeout(removeHeroFlyer, Math.max(0, heroFlyerEnd - Date.now()));
+    }
+  }
+
+  /* ---- Keep the featured YouTube thumbnail current without embedding a player ---- */
+  if (heroVideoLink && heroVideoImage) {
     const ytApiKey = '[REDACTED-GOOGLE-API-KEY]';
     const uploadsPlaylistId = 'UU1qFfHXbdgzy188ILJFw68Q';
     fetch('https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&playlistId=' + uploadsPlaylistId + '&maxResults=5&key=' + ytApiKey)
@@ -744,11 +903,15 @@ document.addEventListener('DOMContentLoaded', () => {
           if (title.toLowerCase().includes('#shorts')) continue;
           var videoId = item.snippet.resourceId ? item.snippet.resourceId.videoId : null;
           if (videoId) {
-            heroIframe.src = 'https://www.youtube.com/embed/' + videoId;
-            var dateEl = document.querySelector('.hero-video-panel span');
+            heroVideoLink.href = 'https://www.youtube.com/watch?v=' + encodeURIComponent(videoId);
+            heroVideoLink.setAttribute('aria-label', 'Watch ' + title + ' on YouTube');
+            heroVideoImage.src = item.snippet.thumbnails?.high?.url || item.snippet.thumbnails?.medium?.url || 'https://img.youtube.com/vi/' + videoId + '/hqdefault.jpg';
+            heroVideoImage.alt = title + ' video thumbnail';
+            var dateEl = document.querySelector('[data-hero-slide]:first-child');
             if (dateEl && item.snippet.publishedAt) {
               var d = new Date(item.snippet.publishedAt);
-              dateEl.textContent = 'Latest Upload \u2014 ' + d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+              dateEl.dataset.caption = 'Latest Upload \u2014 ' + d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+              if (heroActiveIndex === 0 && heroCaption) heroCaption.textContent = dateEl.dataset.caption;
             }
             return;
           }

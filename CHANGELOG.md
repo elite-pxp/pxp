@@ -2,6 +2,15 @@
 
 This file is the human-readable history of user-requested website changes. Git remains the complete technical history. New entries are added at the top and use Asia/Manila dates.
 
+## 2026-12-01
+
+### Added a date-limited hero flyer carousel
+
+- Added an automatically rotating YouTube thumbnail and Wealth Room University flyer, switching every 30 seconds. Flyer rotation runs through December 11 and ends at midnight December 12 in Atlanta time (America/New_York).
+- Visitor-facing location: Featured media card in the home page hero.
+- Validation and deployment: JavaScript syntax, HTML parsing, Atlanta-time cutoff, and diff checks passed; GitHub Pages deployment pending.
+- Files: `index.html`, `app-v2.js`, `page-2.css`, `CHANGELOG.md`
+
 ## 2026-11-30
 
 ### Updated Wealth Room University event flyer and date
