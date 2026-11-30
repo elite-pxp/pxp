@@ -8,7 +8,7 @@ This file is the human-readable history of user-requested website changes. Git r
 
 - Set the December carousel cover to the supplied “Remember What God Started” artwork.
 - Visitor-facing location: monthly series carousel on the main page.
-- Validation and deployment: HTML diff reviewed; deployment and live verification pending. December remains marked Coming Soon until its YouTube/live and matching Google Drive study-note links are supplied.
+- Validation and deployment: HTML parser and diff checks passed; pushed to `main` and verified on the live page. December remains marked Coming Soon until its YouTube/live and matching Google Drive study-note links are supplied.
 - Files: `index.html`, `CHANGELOG.md`
 
 ## 2026-11-03
