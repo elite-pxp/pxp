@@ -8,7 +8,7 @@ This file is the human-readable history of user-requested website changes. Git r
 
 - Removed the visible pause and slide selection controls; the YouTube thumbnail and event flyer continue to rotate automatically, with dots showing the active slide.
 - Visitor-facing location: Featured video and event flyer carousel on the home page.
-- Validation and deployment: Validation pending; deployment pending.
+- Validation and deployment: JavaScript syntax, HTML parsing, and diff checks passed. Commit `ef7ec6c` was pushed to `main`, Pages deployed it, and live checks confirmed the controls are gone and the carousel still rotates automatically.
 - Files: `index.html`, `app-v2.js`, `page-2.css`, `CHANGELOG.md`
 
 ## 2026-12-01
