@@ -8,7 +8,7 @@ This file is the human-readable history of user-requested website changes. Git r
 
 - Added a slightly thicker gold bottom edge to the Donate, CashApp, and Prayer Request buttons for a more polished finish.
 - Visitor-facing location: Home page hero action buttons.
-- Validation and deployment: HTML parsing and diff checks pending; deployment pending.
+- Validation and deployment: HTML parsing and diff checks passed. Commit `031b70c` was pushed to `main` and deployed; the live hero buttons were visually checked with the thicker gold lower edge.
 - Files: `index.html`, `page-2.css`, `CHANGELOG.md`
 
 ## 2026-12-01
