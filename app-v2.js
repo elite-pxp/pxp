@@ -461,13 +461,13 @@ document.addEventListener('DOMContentLoaded', () => {
     if (now < eventStart) {
       const daysUntil = Math.ceil((eventStart - now) / 86_400_000);
       eventsCard.dataset.eventState = 'upcoming';
-      eventStatus.textContent = `${daysUntil} ${daysUntil === 1 ? 'day' : 'days'} away · Dec 9–11`;
+      eventStatus.textContent = `${daysUntil} ${daysUntil === 1 ? 'day' : 'days'} away · Dec 11`;
     } else if (now <= eventEnd) {
       eventsCard.dataset.eventState = 'live';
-      eventStatus.textContent = 'Happening now · Dec 9–11';
+      eventStatus.textContent = 'Happening now · Dec 11';
     } else {
       eventsCard.dataset.eventState = 'ended';
-      eventStatus.textContent = 'Event ended · Dec 9–11';
+      eventStatus.textContent = 'Event ended · Dec 11';
     }
   }
   const eventFlyerDialog = document.querySelector('#events-modal');

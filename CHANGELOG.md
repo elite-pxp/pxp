@@ -4,11 +4,29 @@ This file is the human-readable history of user-requested website changes. Git r
 
 ## 2026-11-30
 
+### Updated Wealth Room University event flyer and date
+
+- Replaced the event popup flyer and updated the event card, countdown window, and flyer details to December 11, 2026, 10:00 AM–2:00 PM.
+- Visitor-facing locations: Events card and **View Event** popup on the home page.
+- Validation and deployment: HTML parsing, JavaScript syntax, and diff checks passed; GitHub Pages deployment pending.
+- Files: `index.html`, `app-v2.js`, `CHANGELOG.md`
+
+## 2026-11-30
+
+### Updated the event registration website
+
+- Linked the event flyer’s registration button to `www.praywitharchbishop.com`.
+- Visitor-facing location: The Wealth Room University flyer popup on the main page.
+- Validation and deployment: HTML parsing and diff checks passed; Pages deployment succeeded and the live flyer popup links to `https://www.praywitharchbishop.com/`.
+- Files: `index.html`, `CHANGELOG.md`
+
+## 2026-11-30
+
 ### Highlighted the upcoming Wealth Room University event
 
 - Added a date-aware event badge, subtle one-time highlight, and a **View Event** popup with the supplied flyer and registration link.
 - Visitor-facing location: Events card in the home page pathways section.
-- Validation and deployment: HTML parsing, JavaScript syntax, and diff checks passed; live verification pending.
+- Validation and deployment: HTML parsing, JavaScript syntax, and diff checks passed; GitHub Pages deployment succeeded and the live root page’s date-aware card and flyer popup were verified. The image loaded, and the popup displays the supplied event details and registration link.
 - Files: `index.html`, `app-v2.js`, `page-2.css`, `CHANGELOG.md`
 
 ## 2026-11-30
