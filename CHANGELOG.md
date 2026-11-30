@@ -8,7 +8,7 @@ This file is the human-readable history of user-requested website changes. Git r
 
 - Added a simple calendar popup below the event registration link, listing December 11, 2026 and The Wealth Room University. Additional itinerary items can be added when provided.
 - Visitor-facing location: The Wealth Room University flyer popup on the home page.
-- Validation and deployment: JavaScript syntax, HTML parsing, and diff checks passed; deployment pending.
+- Validation and deployment: JavaScript syntax, HTML parsing, and diff checks passed. Commit `7d1eee6` was pushed to `main`, GitHub Pages deployed it, and the live flyer and calendar dialogs were verified.
 - Files: `index.html`, `app-v2.js`, `page-2.css`, `CHANGELOG.md`
 
 ## 2026-12-01
