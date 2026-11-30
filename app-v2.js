@@ -751,7 +751,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const heroFlyerEnd = Date.parse(heroCarousel?.dataset.flyerEnd || '');
   const reducedHeroMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   if (heroCarousel && heroTrack && heroSlides.length) {
-    const heroMarkers = [...heroCarousel.querySelectorAll('[data-hero-marker]')];
     let heroActiveIndex = 0;
     let heroScrollTimer;
     let heroRotationTimer;
@@ -765,13 +764,6 @@ document.addEventListener('DOMContentLoaded', () => {
       const slide = heroSlides[index];
       if (!slide) return;
       heroCaption.textContent = slide.dataset.caption || `Featured slide ${index + 1}`;
-      heroMarkers.forEach((marker, markerIndex) => {
-        marker.hidden = markerIndex >= heroSlides.length;
-        if (markerIndex < heroSlides.length) {
-          if (markerIndex === index) marker.setAttribute('aria-current', 'true');
-          else marker.removeAttribute('aria-current');
-        }
-      });
       if (announce) heroStatus.textContent = `Slide ${index + 1} of ${heroSlides.length}: ${slide.dataset.caption || ''}`;
     };
 
@@ -796,8 +788,6 @@ document.addEventListener('DOMContentLoaded', () => {
       heroFlyer.remove();
       heroSlides = [...heroTrack.querySelectorAll('[data-hero-slide]')];
       heroSlides.forEach((slide, index) => slide.setAttribute('aria-label', `${index + 1} of ${heroSlides.length}`));
-      heroCarousel.querySelector('[data-hero-marker="1"]')?.remove();
-      heroCarousel.querySelector('.hero-carousel-markers')?.setAttribute('hidden', '');
       renderHeroSlide(0);
       heroTrack.scrollTo({ left: 0, behavior: 'instant' });
       stopHeroRotation();

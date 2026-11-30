@@ -4,6 +4,15 @@ This file is the human-readable history of user-requested website changes. Git r
 
 ## 2026-12-01
 
+### Removed the hero carousel slide indicators
+
+- Removed the decorative slide dots; the hero carousel continues switching automatically every 30 seconds.
+- Visitor-facing location: Featured video and event flyer carousel on the home page.
+- Validation and deployment: JavaScript syntax, HTML parsing, and diff checks pending; deployment pending.
+- Files: `index.html`, `app-v2.js`, `page-2.css`, `CHANGELOG.md`
+
+## 2026-12-01
+
 ### Changed the event popup to a December calendar view
 
 - Replaced the date-and-title list with a December 2026 month grid. The 7M Synergy conference spans December 9–11, and The Wealth Room University remains on December 11.
