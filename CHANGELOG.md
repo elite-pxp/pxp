@@ -6,9 +6,9 @@ This file is the human-readable history of user-requested website changes. Git r
 
 ### Enabled autoplay for the Wealth Resources video
 
-- Start the supplied Short automatically, muted, when visitors open the Wealth Resources portrait preview.
+- Start the supplied Short automatically with audio enabled when visitors open the Wealth Resources portrait preview.
 - Visitor-facing location: **Shop by Category → Wealth Resources** on the main page.
-- Validation and deployment: JavaScript syntax and diff checks passed; pushed to `main` and verified the live embed receives autoplay, muted, and inline playback settings. Actual playback remains blocked because the Short is Private on YouTube.
+- Validation and deployment: JavaScript syntax and diff checks passed; deployment pending. The embed requests autoplay with sound, though browser autoplay rules may require a tap. The Short is Private on YouTube, which blocks public playback until its visibility changes.
 - Files: `index.html`, `app-v2.js`, `CHANGELOG.md`
 
 ## 2026-11-30

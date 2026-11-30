@@ -438,7 +438,7 @@ document.addEventListener('DOMContentLoaded', () => {
     wealthReelDialog.showModal();
     if (wealthReelFrame?.dataset.videoId) {
       wealthReelDialog.querySelector('.wealth-reel-card')?.classList.add('has-video');
-      wealthReelFrame.src = `https://www.youtube.com/embed/${wealthReelFrame.dataset.videoId}?autoplay=1&mute=1&playsinline=1`;
+      wealthReelFrame.src = `https://www.youtube.com/embed/${wealthReelFrame.dataset.videoId}?autoplay=1&mute=0&playsinline=1`;
     }
   };
   wealthReelTrigger?.addEventListener('click', openWealthReel);
