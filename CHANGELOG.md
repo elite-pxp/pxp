@@ -4,6 +4,15 @@ This file is the human-readable history of user-requested website changes. Git r
 
 ## 2026-12-01
 
+### Added a full event calendar link
+
+- Added a simple calendar popup below the event registration link, listing December 11, 2026 and The Wealth Room University. Additional itinerary items can be added when provided.
+- Visitor-facing location: The Wealth Room University flyer popup on the home page.
+- Validation and deployment: JavaScript syntax, HTML parsing, and diff checks passed; deployment pending.
+- Files: `index.html`, `app-v2.js`, `page-2.css`, `CHANGELOG.md`
+
+## 2026-12-01
+
 ### Added a date-limited hero flyer carousel
 
 - Added an automatically rotating YouTube thumbnail and Wealth Room University flyer, switching every 30 seconds starting immediately. Flyer rotation runs through December 11 and ends at midnight December 12 in Atlanta time (America/New_York).

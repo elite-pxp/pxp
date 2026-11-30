@@ -478,6 +478,8 @@ document.addEventListener('DOMContentLoaded', () => {
     if (eventFlyer && !eventFlyer.hasAttribute('src')) eventFlyer.src = eventFlyer.dataset.src;
     eventFlyerDialog.showModal();
   });
+  const eventCalendarDialog = document.querySelector('#events-calendar-modal');
+  document.querySelector('[data-event-calendar-open]')?.addEventListener('click', () => eventCalendarDialog?.showModal());
 
   document.querySelectorAll('[data-shop-modal-close]').forEach(control => control.addEventListener('click', closeShopModal));
   document.querySelectorAll('[data-product-modal-close]').forEach(control => control.addEventListener('click', closeProductModal));

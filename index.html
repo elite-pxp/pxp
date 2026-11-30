@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#073d2d">
   <meta name="description" content="Christ-centered prayer, biblical teaching, and daily encouragement from Powered x Prayer.">
   <link rel="icon" href="./images/icons/favicon-32x32.png">
-  <link rel="stylesheet" href="./page-2.css?v=20261201-hero-event-carousel">
+  <link rel="stylesheet" href="./page-2.css?v=20261201-event-calendar">
   <link rel="stylesheet" href="./lib/pxp-flip-reader/styles/reader.css?v=1">
   <title>Powered x Prayer — Faith. Transformation. Purpose.</title>
   <!-- Meta Pixel Code -->
@@ -167,9 +167,14 @@
         <p>December 11, 2026<br>10:00 AM–2:00 PM</p>
         <address>6306 Pembroke Road<br>Miramar, Florida</address>
         <a href="https://www.praywitharchbishop.com/" target="_blank" rel="noopener noreferrer">Registration &amp; information</a>
+        <button class="event-calendar-trigger" type="button" data-event-calendar-open aria-haspopup="dialog" aria-controls="events-calendar-modal">See the full calendar</button>
       </div>
       <form method="dialog"><button class="event-flyer-close" type="submit" aria-label="Close event flyer">×</button></form>
     </div>
+  </dialog>
+  <dialog class="events-calendar-dialog" id="events-calendar-modal" aria-labelledby="events-calendar-title">
+    <header class="events-calendar-header"><h1 id="events-calendar-title">Full Calendar</h1><form method="dialog"><button class="event-calendar-close" type="submit" aria-label="Close calendar" autofocus>×</button></form></header>
+    <ul class="events-calendar-list"><li><time datetime="2026-12-11">December 11, 2026</time><span>The Wealth Room University</span></li></ul>
   </dialog>
   <section class="shop-modal" id="shop-category-modal" role="dialog" aria-modal="true" aria-labelledby="shop-modal-title" hidden>
     <div class="shop-modal-backdrop" data-shop-modal-close></div>
@@ -273,7 +278,7 @@
       <blockquote>“I can do all this through Him who gives me strength.”<small>Philippians 4:13</small></blockquote>
     </div>
   </footer>
-  <script src="./app-v2.js?v=20261201-hero-event-carousel-2"></script>
+  <script src="./app-v2.js?v=20261201-event-calendar"></script>
   <script src="https://link.poweredxprayers.com/js/form_embed.js"></script>
   <script type="module" src="./resources-dashboard-reader.js?v=6"></script>
 
