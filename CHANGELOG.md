@@ -8,7 +8,7 @@ This file is the human-readable history of user-requested website changes. Git r
 
 - Start the supplied Short automatically, muted, when visitors open the Wealth Resources portrait preview.
 - Visitor-facing location: **Shop by Category → Wealth Resources** on the main page.
-- Validation and deployment: JavaScript syntax and diff checks passed; deployment pending. The Short remains Private on YouTube, so public playback is blocked until its visibility changes.
+- Validation and deployment: JavaScript syntax and diff checks passed; pushed to `main` and verified the live embed receives autoplay, muted, and inline playback settings. Actual playback remains blocked because the Short is Private on YouTube.
 - Files: `index.html`, `app-v2.js`, `CHANGELOG.md`
 
 ## 2026-11-30
