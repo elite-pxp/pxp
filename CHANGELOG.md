@@ -8,7 +8,7 @@ This file is the human-readable history of user-requested website changes. Git r
 
 - After The Wealth Room University ends at 2:00 PM Eastern Time on December 11, remove the countdown/status, event details, and hero flyer; keep the event in the calendar and change the Events card action to “View Calendar.”
 - Visitor-facing location: Home page hero carousel, Events card, and December calendar.
-- Validation and deployment: JavaScript syntax, HTML parsing, and diff checks passed. Deployment will be verified after pushing to `main`.
+- Validation and deployment: JavaScript syntax, HTML parsing, event lifecycle assertions, and diff checks passed. Commit `71c2fba` was pushed to `main`; the live site shows the upcoming event and its calendar popup still lists both December events.
 - Files: `index.html`, `app-v2.js`, `page-2.css`, `CHANGELOG.md`
 
 ## 2026-12-01
