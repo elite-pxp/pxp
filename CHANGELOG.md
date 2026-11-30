@@ -4,6 +4,15 @@ This file is the human-readable history of user-requested website changes. Git r
 
 ## 2026-11-30
 
+### Updated the event registration website
+
+- Linked the event flyer’s registration button to `www.praywitharchbishop.com`.
+- Visitor-facing location: The Wealth Room University flyer popup on the main page.
+- Validation and deployment: HTML parsing and diff checks passed; deployment pending.
+- Files: `index.html`, `CHANGELOG.md`
+
+## 2026-11-30
+
 ### Highlighted the upcoming Wealth Room University event
 
 - Added a date-aware event badge, subtle one-time highlight, and a **View Event** popup with the supplied flyer and registration link.
