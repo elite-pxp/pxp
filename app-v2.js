@@ -432,11 +432,24 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const wealthReelTrigger = document.querySelector('.wealth-reel-trigger');
   const wealthReelDialog = document.querySelector('#wealth-reel-dialog');
-  wealthReelTrigger?.addEventListener('click', () => wealthReelDialog?.showModal());
+  const wealthReelFrame = wealthReelDialog?.querySelector('iframe[data-video-id]');
+  const openWealthReel = () => {
+    if (!wealthReelDialog || wealthReelDialog.open) return;
+    wealthReelDialog.showModal();
+    if (wealthReelFrame?.dataset.videoId) {
+      wealthReelDialog.querySelector('.wealth-reel-card')?.classList.add('has-video');
+      wealthReelFrame.src = `https://www.youtube.com/embed/${wealthReelFrame.dataset.videoId}`;
+    }
+  };
+  wealthReelTrigger?.addEventListener('click', openWealthReel);
   wealthReelTrigger?.addEventListener('keydown', event => {
     if (event.key !== 'Enter' && event.key !== ' ') return;
     event.preventDefault();
-    wealthReelDialog?.showModal();
+    openWealthReel();
+  });
+  wealthReelDialog?.addEventListener('close', () => {
+    wealthReelFrame?.removeAttribute('src');
+    wealthReelDialog.querySelector('.wealth-reel-card')?.classList.remove('has-video');
   });
 
   document.querySelectorAll('[data-shop-modal-close]').forEach(control => control.addEventListener('click', closeShopModal));

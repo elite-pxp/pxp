@@ -4,6 +4,15 @@ This file is the human-readable history of user-requested website changes. Git r
 
 ## 2026-11-30
 
+### Added the Wealth Resources video
+
+- Connected the Reel-sized Wealth Resources preview to the supplied YouTube Short; playback stops when the preview closes.
+- Visitor-facing location: **Shop by Category → Wealth Resources** on the main page.
+- Validation and deployment: HTML parsing, JavaScript syntax, and diff checks passed; deployment pending.
+- Files: `index.html`, `app-v2.js`, `page-2.css`, `CHANGELOG.md`
+
+## 2026-11-30
+
 ### Added a Reel-sized Wealth Resources preview
 
 - Made the Wealth Resources **Coming Soon** card open an accessible, portrait preview ready for its future video link.
