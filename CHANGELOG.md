@@ -8,7 +8,7 @@ This file is the human-readable history of user-requested website changes. Git r
 
 - Corrected the 16:9 thumbnail crop to remove the black band and removed the previous/next arrows; the slides continue to rotate automatically.
 - Visitor-facing location: Featured video and event flyer carousel on the home page.
-- Validation and deployment: Validation pending; deployment pending.
+- Validation and deployment: JavaScript syntax, HTML parsing, and diff checks passed. Commit `a1fafb7` was pushed to `main`, Pages deployed it, and live checks confirmed the image fills the frame, the arrows are gone, and automatic rotation still advances to the flyer.
 - Files: `index.html`, `app-v2.js`, `page-2.css`, `CHANGELOG.md`
 
 ## 2026-12-01
