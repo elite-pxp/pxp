@@ -4,6 +4,15 @@ This file is the human-readable history of user-requested website changes. Git r
 
 ## 2026-12-01
 
+### Return expired events to calendar-only display
+
+- After The Wealth Room University ends at 2:00 PM Eastern Time on December 11, remove the countdown/status, event details, and hero flyer; keep the event in the calendar and change the Events card action to “View Calendar.”
+- Visitor-facing location: Home page hero carousel, Events card, and December calendar.
+- Validation and deployment: JavaScript syntax, HTML parsing, and diff checks passed. Deployment will be verified after pushing to `main`.
+- Files: `index.html`, `app-v2.js`, `page-2.css`, `CHANGELOG.md`
+
+## 2026-12-01
+
 ### Added a gold accent to the hero action buttons
 
 - Added a slightly thicker gold bottom edge to the Donate, CashApp, and Prayer Request buttons for a more polished finish.

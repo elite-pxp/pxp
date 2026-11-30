@@ -953,6 +953,7 @@ html{scroll-behavior:smooth}
 
 /* Date-aware event highlight and flyer preview. */
 .events-pathway .event-status{display:inline-flex;align-items:center;gap:7px;margin:0 0 8px;color:#f4c56b;font:700 9px/1.2 var(--sans);letter-spacing:.08em;text-transform:uppercase}
+.events-pathway .event-status[hidden],.events-pathway [data-event-details][hidden]{display:none}
 .event-status-dot{width:7px;height:7px;flex:0 0 7px;border-radius:50%;background:#f4c56b;box-shadow:0 0 0 3px rgba(244,197,107,.16)}
 .events-pathway[data-event-state="live"] .event-status{color:#b8e2a1}
 .events-pathway[data-event-state="live"] .event-status-dot{background:#b8e2a1;box-shadow:0 0 0 3px rgba(184,226,161,.16)}

@@ -454,6 +454,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const eventsCard = document.querySelector('.events-pathway');
   const eventStatus = eventsCard?.querySelector('[data-event-status]');
+  const eventDetails = eventsCard?.querySelector('[data-event-details]');
+  const eventFlyerTrigger = document.querySelector('[data-event-open]');
+  const eventCalendarDialog = document.querySelector('#events-calendar-modal');
   const eventStart = Date.parse(eventsCard?.dataset.eventStart || '');
   const eventEnd = Date.parse(eventsCard?.dataset.eventEnd || '');
   if (eventsCard && eventStatus && Number.isFinite(eventStart) && Number.isFinite(eventEnd)) {
@@ -467,13 +470,21 @@ document.addEventListener('DOMContentLoaded', () => {
       eventStatus.textContent = 'Happening now · Dec 11';
     } else {
       eventsCard.dataset.eventState = 'ended';
-      eventStatus.textContent = 'Event ended · Dec 11';
+      eventStatus.hidden = true;
+      if (eventDetails) eventDetails.hidden = true;
+      if (eventFlyerTrigger) {
+        eventFlyerTrigger.textContent = 'View Calendar';
+        eventFlyerTrigger.setAttribute('aria-controls', 'events-calendar-modal');
+      }
     }
   }
   const eventFlyerDialog = document.querySelector('#events-modal');
-  const eventFlyerTrigger = document.querySelector('[data-event-open]');
   const eventFlyer = eventFlyerDialog?.querySelector('img[data-src]');
   const openEventFlyer = () => {
+    if (eventsCard?.dataset.eventState === 'ended') {
+      eventCalendarDialog?.showModal();
+      return;
+    }
     if (!eventFlyerDialog) return;
     if (eventFlyer && !eventFlyer.hasAttribute('src')) eventFlyer.src = eventFlyer.dataset.src;
     eventFlyerDialog.showModal();
@@ -485,7 +496,6 @@ document.addEventListener('DOMContentLoaded', () => {
     eventFlyerTrigger?.focus();
     openEventFlyer();
   });
-  const eventCalendarDialog = document.querySelector('#events-calendar-modal');
   document.querySelector('[data-event-calendar-open]')?.addEventListener('click', () => eventCalendarDialog?.showModal());
 
   document.querySelectorAll('[data-shop-modal-close]').forEach(control => control.addEventListener('click', closeShopModal));
@@ -748,7 +758,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const heroCaption = heroCarousel?.querySelector('[data-hero-caption]');
   const heroStatus = heroCarousel?.querySelector('[data-hero-status]');
   const heroFlyer = heroCarousel?.querySelector('[data-event-slide]');
-  const heroFlyerEnd = Date.parse(heroCarousel?.dataset.flyerEnd || '');
+  const heroFlyerEnd = eventEnd;
   const reducedHeroMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   if (heroCarousel && heroTrack && heroSlides.length) {
     let heroActiveIndex = 0;
