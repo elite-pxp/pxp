@@ -987,12 +987,18 @@ html{scroll-behavior:smooth}
 .events-month-table td{border-bottom:1px solid #e8dcc4;vertical-align:top}
 .events-month-table .calendar-days td{height:44px;padding:6px}
 .events-month-table .calendar-days time{color:#174432;font-weight:700}
-.events-month-table .calendar-events td{padding:4px 3px;border-bottom:0}
 .events-month-table .outside-month{background:#f8f2e7}
-.calendar-event{display:grid;gap:3px;min-inline-size:0;padding:6px;border-left:2px solid #c99a3f;border-radius:4px;background:#e6f0e9;color:#174432;font-size:10px;overflow-wrap:anywhere}
-.calendar-event time{color:#8d651f;font-size:9px;font-weight:700}
-.wealth-event{background:#f5ead3}
-@media(max-width:460px){.events-calendar-dialog{padding:18px 14px}.events-month-table{font-size:10px}.events-month-table .calendar-days td{height:34px;padding:4px 3px}.events-month-table .calendar-events td{padding:3px 2px}.calendar-event{padding:4px 3px;font-size:8px}.calendar-event time{font-size:8px}}
+.events-month-table .event-day{background:#eef4ef}
+.events-month-table .calendar-markers{display:flex;gap:4px;margin-top:10px}
+.events-month-table .calendar-marker{width:7px;height:7px;border-radius:50%;background:#0b5943}
+.events-month-table .wealth-marker{background:#c99a3f}
+.calendar-events{margin-top:15px}
+.calendar-events h2{margin:0 0 8px;color:#174432;font:600 18px/1.2 var(--serif)}
+.calendar-events-list{display:grid;gap:7px;margin:0;padding:0;list-style:none}
+.calendar-events-list li{display:grid;grid-template-columns:minmax(135px,.7fr) minmax(0,1.3fr);gap:10px;padding:10px 12px;border:1px solid #e8dcc4;border-left:3px solid #0b5943;border-radius:6px;background:#eef4ef;font:12px/1.4 var(--sans)}
+.calendar-events-list .wealth-event{border-left-color:#c99a3f;background:#f8f1e3}
+.calendar-events-list time{color:#8d651f;font-weight:700}
+@media(max-width:460px){.events-calendar-dialog{padding:18px 14px}.events-month-table{font-size:10px}.events-month-table .calendar-days td{height:40px;padding:4px 3px}.events-month-table .calendar-markers{margin-top:8px}.calendar-events-list li{grid-template-columns:1fr;gap:3px;padding:8px 10px}}
 @media(max-width:720px){.events-pathway{height:auto!important;min-height:186px!important}.event-flyer-panel{grid-template-columns:1fr}.event-flyer-panel>img{height:auto;max-height:58dvh;min-height:0;aspect-ratio:4/3}.event-flyer-copy{padding:22px 24px 26px}.event-flyer-copy h1{font-size:30px}.event-flyer-close{top:10px;right:10px}}
 @media(prefers-reduced-motion:no-preference){.events-pathway[data-event-state="upcoming"] .event-status{animation:event-status-arrive .85s ease-out .25s both}}
 @keyframes event-status-arrive{0%{opacity:0;transform:translateY(5px)}100%{opacity:1;transform:translateY(0)}}

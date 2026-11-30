@@ -4,6 +4,15 @@ This file is the human-readable history of user-requested website changes. Git r
 
 ## 2026-12-01
 
+### Simplified the December calendar layout
+
+- Kept the aligned month grid, marked event dates inside their date cells, and moved full event titles and dates into a clear list below the grid.
+- Visitor-facing location: Home page Events card → event popup → full calendar.
+- Validation and deployment: HTML parsing and diff checks pending; deployment pending.
+- Files: `index.html`, `page-2.css`, `CHANGELOG.md`
+
+## 2026-12-01
+
 ### Removed the hero carousel slide indicators
 
 - Removed the decorative slide dots; the hero carousel continues switching automatically every 30 seconds.
