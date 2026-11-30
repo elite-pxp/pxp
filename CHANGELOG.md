@@ -8,7 +8,7 @@ This file is the human-readable history of user-requested website changes. Git r
 
 - Made the Wealth Resources **Coming Soon** card open an accessible, portrait preview ready for its future video link.
 - Visitor-facing location: **Shop by Category → Wealth Resources** on the main page.
-- Validation and deployment: HTML parsing, JavaScript syntax, and diff checks passed; live deployment and verification pending.
+- Validation and deployment: HTML parsing, JavaScript syntax, and diff checks passed; pushed to `main` and verified on the live page, including the opened and dismissed 9:16 preview.
 - Files: `index.html`, `app-v2.js`, `page-2.css`, `CHANGELOG.md`
 
 ## 2026-11-30
