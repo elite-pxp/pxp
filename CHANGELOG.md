@@ -8,7 +8,7 @@ This file is the human-readable history of user-requested website changes. Git r
 
 - Added the conference title and December 9–11, 2026 date range to the full calendar.
 - Visitor-facing location: Home page Events card → event popup → full calendar.
-- Validation and deployment: HTML parsing and diff checks passed; deployment pending.
+- Validation and deployment: HTML parsing and diff checks passed. Commit `e4b0df4` was pushed to `main`; GitHub Pages deployed it, and the live full calendar was verified with the new conference entry and existing Wealth Room entry.
 - Files: `index.html`, `CHANGELOG.md`
 
 ## 2026-12-01
