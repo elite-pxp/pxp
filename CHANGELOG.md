@@ -6,7 +6,7 @@ This file is the human-readable history of user-requested website changes. Git r
 
 ### Align monthly study-note actions
 
-- Aligned each monthly session card’s height and anchored the study-note preview button to the bottom of its card.
+- Standardized session-card heading space and aligned the study-note preview buttons along each row, across all month popups.
 - Visitor-facing location: Home page → 365 Days of Transformation → any monthly series popup.
 - Validation and deployment: alignment rules, cache-busting reference, and diff checks passed; Pages deployment pending push to `main`.
 - Files: `page-2.css`, `index.html`, `CHANGELOG.md`.
