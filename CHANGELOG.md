@@ -4,6 +4,15 @@ This file is the human-readable history of user-requested website changes. Git r
 
 ## 2026-12-02
 
+### Compact the featured carousel caption
+
+- Reduced the height and padding of the bar beneath featured video and event slides.
+- Visitor-facing location: Home page → featured video and event carousel.
+- Validation and deployment: caption sizing, cache-busting reference, and diff checks passed; Pages deployment pending push to `main`.
+- Files: `page-2.css`, `index.html`, `CHANGELOG.md`.
+
+## 2026-12-02
+
 ### Add October 27 study notes
 
 - Connected the supplied Drive study note to the October 27 “GOD IS RESPONDING! ARE YOU READY?” session in the monthly series and Superfan archive.
