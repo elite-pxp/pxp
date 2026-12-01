@@ -4,6 +4,15 @@ This file is the human-readable history of user-requested website changes. Git r
 
 ## 2026-12-02
 
+### Add October 27 study notes
+
+- Connected the supplied Drive study note to the October 27 “GOD IS RESPONDING! ARE YOU READY?” session in the monthly series and Superfan archive.
+- Visitor-facing location: Home page → October RESPOND session popup; Superfan Access → October → October 27 study notes.
+- Validation and deployment: JavaScript syntax, video-to-note matching, Drive link wiring, cache versions, and diff checks passed; Pages deployment pending push to `main`.
+- Files: `app-v2.js`, `index.html`, `study-note/study-notes.js`, `study-note/index.html`, `CHANGELOG.md`.
+
+## 2026-12-02
+
 ### Align monthly study-note actions
 
 - Standardized session-card heading space and aligned the study-note preview buttons along each row, across all month popups.
