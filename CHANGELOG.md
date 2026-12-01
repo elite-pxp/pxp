@@ -4,6 +4,15 @@ This file is the human-readable history of user-requested website changes. Git r
 
 ## 2026-12-01
 
+### Keep the YouTube API key out of request URLs
+
+- Send the secret API key in the YouTube request header so it is not exposed in URL logs or query strings. The key remains limited to the GitHub Actions secret and is not written into the public video snapshot.
+- Visitor-facing location: Home-page video carousel data refresh; no visual change.
+- Validation and deployment: Node syntax, mocked header-only request, current-tree Gitleaks scan, and diff checks passed. Push will trigger Pages deployment; live verification is pending. Existing Git history still contains the previously exposed key and requires separately approved history cleanup; current website source contains no key-shaped value.
+- Files: `scripts/refresh-latest-youtube.mjs`, `CHANGELOG.md`
+
+## 2026-12-01
+
 ### Remove exposed credentials and automate the YouTube snapshot
 
 - Removed the embedded Google API key from the home-page script. Added a 30-minute/manual GitHub Actions refresh that stores only the video ID, title, and publish date in public JSON, keeps the last snapshot on API errors, commits only changed data, and requests one Pages build. Replaced the public client-side admin password gate with the GitHub-authenticated `/admin/` CMS route.

@@ -28,12 +28,14 @@ export async function fetchLatestVideo(apiKey, fetcher = fetch) {
     part: 'snippet',
     playlistId: uploadsPlaylistId,
     maxResults: '5',
-    key: apiKey,
   });
 
   let response;
   try {
-    response = await fetcher(url, {signal: AbortSignal.timeout(15000)});
+    response = await fetcher(url, {
+      headers: {'X-Goog-Api-Key': apiKey},
+      signal: AbortSignal.timeout(15000),
+    });
   } catch {
     throw new Error('YouTube API request failed before a response; the previous snapshot is unchanged.');
   }
