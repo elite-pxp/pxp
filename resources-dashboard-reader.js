@@ -17,6 +17,7 @@ const renderPage = () => {
 const initializeReader = note => {
   activeNote = note;
   if (!reader) {
+    container.replaceChildren();
     reader = new PXPFlipReader({
       container,
       pageCount: 1,
@@ -34,3 +35,9 @@ const initializeReader = note => {
 };
 
 window.addEventListener('pxp:study-note-selected',event => initializeReader(event.detail));
+window.addEventListener('pxp:study-note-cleared',event => {
+  activeNote = null;
+  reader?.destroy();
+  reader = null;
+  container.innerHTML = `<div class="library-empty-preview" role="status">${event.detail.message}</div>`;
+});

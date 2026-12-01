@@ -583,15 +583,33 @@ document.addEventListener('DOMContentLoaded', () => {
   let activeLibraryMonth = 'January';
   let selectedStudyNote = null;
 
+  const clearStudyNoteSelection = message => {
+    selectedStudyNote = null;
+    if (flipbookStage) flipbookStage.hidden = false;
+    libraryModal.querySelector('.flipbook-copy .library-label').textContent = 'Study note preview';
+    libraryModal.querySelector('#reader-title').textContent = '';
+    libraryModal.querySelector('.flipbook-date').textContent = '';
+    const openLink = libraryModal.querySelector('.flipbook-open');
+    openLink.hidden = true;
+    openLink.href = '#';
+    openLink.setAttribute('aria-disabled','true');
+    openLink.classList.add('is-disabled');
+    libraryGrid.querySelectorAll('.library-card').forEach(card => card.classList.remove('active'));
+    window.dispatchEvent(new CustomEvent('pxp:study-note-cleared',{detail:{message}}));
+  };
+
   const selectStudyNote = note => {
     selectedStudyNote = note;
     if (flipbookStage) flipbookStage.hidden = false;
+    libraryModal.querySelector('.flipbook-copy .library-label').textContent = 'Selected study note';
     libraryModal.querySelector('#reader-title').textContent = note[2];
     libraryModal.querySelector('.flipbook-date').textContent = note[1];
     const openLink = libraryModal.querySelector('.flipbook-open');
+    openLink.hidden = false;
     openLink.href = communityStudyNotesUrl;
     openLink.textContent = 'Open in community';
     openLink.classList.remove('is-disabled');
+    openLink.removeAttribute('aria-disabled');
     libraryGrid.querySelectorAll('.library-card').forEach(card => card.classList.toggle('active',Number(card.dataset.noteIndex) === studyNotes.indexOf(note)));
     window.dispatchEvent(new CustomEvent('pxp:study-note-selected',{detail:{month:note[0],date:note[1],title:note[2],source:communityStudyNotesUrl}}));
   };
@@ -605,14 +623,16 @@ document.addEventListener('DOMContentLoaded', () => {
       const index = studyNotes.indexOf(note);
       return `<a class="library-card" href="${communityStudyNotesUrl}" target="_blank" rel="noopener noreferrer" data-note-index="${index}"><span class="library-card-cover"><small>Powered X Prayer</small><strong>${note[0]}</strong><em>Study Notes</em></span><span class="library-card-body"><h4>${note[2]}</h4><small>${note[1]}</small><span>Open in community</span></span></a>`;
     }).join('');
-    selectStudyNote(filtered[0] || studyNotes[0]);
+    clearStudyNoteSelection(filtered.length ? 'Choose a study note below to preview it.' : `No study notes are available for ${activeLibraryMonth} yet.`);
   };
 
   if (libraryModal && libraryGrid && libraryFilters && libraryTrigger) {
     libraryModal.querySelectorAll('.library-stat strong').forEach(item => item.textContent = studyNotes.length);
     const resourceCount = libraryModal.querySelector('.resource-type-study > span');
     if (resourceCount) resourceCount.textContent = `${studyNotes.length} resources`;
-    [...new Set(studyNotes.map(note => note[0]))].reverse().forEach(month => {
+    ['January','February','March','April','May','June','July','August','September','October','November','December']
+      .filter(month => month === 'November' || studyNotes.some(note => note[0] === month))
+      .forEach(month => {
       const button = document.createElement('button');
       button.type = 'button'; button.textContent = month; button.classList.toggle('active',month === activeLibraryMonth);
       button.addEventListener('click',() => { activeLibraryMonth = month; libraryFilters.querySelectorAll('button').forEach(item => item.classList.toggle('active',item === button)); renderStudyNotes(); });

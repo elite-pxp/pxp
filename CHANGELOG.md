@@ -1,5 +1,15 @@
 # PXP Website Change Log
 
+## 2026-12-02
+
+### Add the missing November month and a blank study-note preview
+
+- Added November to the Study Notes Library month list and changed the reader to wait for a visitor to select a note. Empty months now show a clear message.
+- Visitor-facing location: Home page → Resources Dashboard → Study Notes Library.
+- Validation and deployment: JavaScript syntax, empty-state behavior wiring, cache-busting references, and diff checks passed; deployment will be initiated by the `main` push.
+- Files: `app-v2.js`, `resources-dashboard-reader.js`, `page-2.css`, `index.html`, `CHANGELOG.md`.
+
+
 This file is the human-readable history of user-requested website changes. Git remains the complete technical history. New entries are added at the top and use Asia/Manila dates.
 
 ## 2026-12-02
