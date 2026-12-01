@@ -4,6 +4,15 @@ This file is the human-readable history of user-requested website changes. Git r
 
 ## 2026-12-02
 
+### Align monthly study-note actions
+
+- Aligned each monthly session card’s height and anchored the study-note preview button to the bottom of its card.
+- Visitor-facing location: Home page → 365 Days of Transformation → any monthly series popup.
+- Validation and deployment: alignment rules, cache-busting reference, and diff checks passed; Pages deployment pending push to `main`.
+- Files: `page-2.css`, `index.html`, `CHANGELOG.md`.
+
+## 2026-12-02
+
 ### Add December 1 study notes
 
 - Connected the supplied “Dec 1, 2026” PDF to the December 1 session in both the public monthly-series popup and Superfan Access, including the public “Preview Study Notes” action.
