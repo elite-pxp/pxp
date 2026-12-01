@@ -1,0 +1,55 @@
+name: Refresh latest YouTube video
+
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: latest-youtube-snapshot-and-pages-build
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - name: Fetch the latest video metadata
+        id: refresh
+        run: node scripts/refresh-latest-youtube.mjs
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+
+      - name: Commit changed public video metadata
+        if: steps.refresh.outputs.changed == 'true'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/latest-youtube.json
+          if git diff --cached --quiet; then
+            echo 'Snapshot did not change; no commit created.'
+            exit 0
+          fi
+          git commit -m 'Update latest YouTube video snapshot'
+          git push origin HEAD:main
+
+      - name: Request one GitHub Pages build for changed metadata
+        if: steps.refresh.outputs.changed == 'true'
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            try {
+              await github.request('POST /repos/{owner}/{repo}/pages/builds', {
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+              });
+              core.info('Requested one Pages build for the changed video snapshot.');
+            } catch {
+              core.setFailed('The snapshot was committed, but GitHub Pages could not be requested. Check the Pages source and workflow token permissions.');
+            }

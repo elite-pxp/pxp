@@ -4,6 +4,15 @@ This file is the human-readable history of user-requested website changes. Git r
 
 ## 2026-12-01
 
+### Remove exposed credentials and automate the YouTube snapshot
+
+- Removed the embedded Google API key from the home-page script. Added a 30-minute/manual GitHub Actions refresh that stores only the video ID, title, and publish date in public JSON, keeps the last snapshot on API errors, commits only changed data, and requests one Pages build. Replaced the public client-side admin password gate with the GitHub-authenticated `/admin/` CMS route.
+- Visitor-facing location: Home-page video carousel; legacy admin entry on the fasting page and archived home page.
+- Validation and deployment: JavaScript syntax, workflow YAML, video filtering, failure preservation, no-op behavior, current-source secret scan, and diff checks passed. GitHub Actions execution and live verification pending; Pages settings were not available to this account, and no Google key restriction was changed.
+- Files: `.github/workflows/refresh-latest-youtube.yml`, `scripts/refresh-latest-youtube.mjs`, `data/latest-youtube.json`, `app-v2.js`, `app.js`, `app-v1.js`, `index.html`, `index-v1.html`, `three-day-fasting-prayer.html`, `service-worker.js`, `CHANGELOG.md`
+
+## 2026-12-01
+
 ### Return expired events to calendar-only display
 
 - After The Wealth Room University ends at 2:00 PM Eastern Time on December 11, remove the countdown/status, event details, and hero flyer; keep the event in the calendar and change the Events card action to “View Calendar.”

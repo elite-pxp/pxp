@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'pxp-v98';
+const CACHE_VERSION = 'pxp-v99';
 const APP_SHELL_CACHE = `app-shell-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `runtime-${CACHE_VERSION}`;
 
@@ -8,8 +8,8 @@ const APP_SHELL_FILES = [
   './page-2.html',
   './styles.css?v=31',
   './page-2.css?v=3',
-  './app.js?v=77',
-  './app-v2.js?v=3',
+  './app.js?v=79',
+  './app-v2.js?v=20261201-security-remediation',
   './three-day-fasting-prayer.html',
   './Cultivate%20Your%20Eden.html',
   './site.webmanifest?v=4',

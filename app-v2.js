@@ -885,34 +885,33 @@ document.addEventListener('DOMContentLoaded', () => {
 
   /* ---- Keep the featured YouTube thumbnail current ---- */
   if (heroVideoTrigger && heroVideoImage) {
-    const ytApiKey = '[REDACTED-GOOGLE-API-KEY]';
-    const uploadsPlaylistId = 'UU1qFfHXbdgzy188ILJFw68Q';
-    fetch('https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&playlistId=' + uploadsPlaylistId + '&maxResults=5&key=' + ytApiKey)
-      .then(function (r) { return r.json(); })
-      .then(function (data) {
-        if (!data.items || !data.items.length) return;
-        for (var i = 0; i < data.items.length; i++) {
-          var item = data.items[i];
-          var title = item.snippet.title || '';
-          if (title.toLowerCase().includes('#shorts')) continue;
-          var videoId = item.snippet.resourceId ? item.snippet.resourceId.videoId : null;
-          if (videoId) {
-            heroVideoId = videoId;
-            heroVideoTrigger.dataset.videoId = videoId;
-            heroVideoTrigger.setAttribute('aria-label', 'Play ' + title + ' here');
-            heroVideoImage.src = item.snippet.thumbnails?.high?.url || item.snippet.thumbnails?.medium?.url || 'https://img.youtube.com/vi/' + videoId + '/hqdefault.jpg';
-            heroVideoImage.alt = title + ' video thumbnail';
-            var dateEl = document.querySelector('[data-hero-slide]:first-child');
-            if (dateEl && item.snippet.publishedAt) {
-              var d = new Date(item.snippet.publishedAt);
-              dateEl.dataset.caption = 'Latest Upload \u2014 ' + d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
-              if (heroActiveIndex === 0 && heroCaption) heroCaption.textContent = dateEl.dataset.caption;
-            }
-            return;
-          }
+    const snapshotUrl = new URL('./data/latest-youtube.json', window.location.href);
+    snapshotUrl.searchParams.set('v', Date.now());
+    fetch(snapshotUrl, {cache: 'no-store'})
+      .then(response => {
+        if (!response.ok) throw new Error('Video snapshot unavailable.');
+        return response.json();
+      })
+      .then(video => {
+        if (!video || typeof video.videoId !== 'string' || !/^[A-Za-z0-9_-]{11}$/.test(video.videoId)) {
+          throw new Error('Video snapshot invalid.');
+        }
+        const title = typeof video.title === 'string' && video.title.trim() ? video.title.trim() : 'Latest Powered by Prayer video';
+        heroVideoId = video.videoId;
+        heroVideoTrigger.dataset.videoId = video.videoId;
+        heroVideoTrigger.setAttribute('aria-label', 'Play ' + title + ' here');
+        heroVideoImage.src = 'https://img.youtube.com/vi/' + video.videoId + '/hqdefault.jpg';
+        heroVideoImage.alt = title + ' video thumbnail';
+        const dateEl = document.querySelector('[data-hero-slide]:first-child');
+        const publishedAt = Date.parse(video.publishedAt || '');
+        if (dateEl && Number.isFinite(publishedAt)) {
+          dateEl.dataset.caption = 'Latest Upload — ' + new Date(publishedAt).toLocaleDateString('en-US', {month: 'long', day: 'numeric', year: 'numeric'});
+          if (heroActiveIndex === 0 && heroCaption) heroCaption.textContent = dateEl.dataset.caption;
         }
       })
-      .catch(function () {});
+      .catch(() => {
+        /* Keep the built-in thumbnail/video when the public snapshot cannot be loaded. */
+      });
   }
 
 });

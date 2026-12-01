@@ -1,7 +1,5 @@
 document.addEventListener('DOMContentLoaded', async function () {
-    const ADMIN_PASSWORD = '12345';
     const ADMIN_STORAGE_KEY = 'pxpAdminContent';
-    const ADMIN_SESSION_KEY = 'pxpAdminUnlocked';
     const ADMIN_CONTENT_URL = './content/admin-content.json';
     const FREE_JOURNAL_FORM_ID = 'Ed7R0udrrYcJrtyRNIZz';
 
@@ -1411,21 +1409,7 @@ document.addEventListener('DOMContentLoaded', async function () {
     };
 
     const openAdminLogin = function () {
-        if (window.sessionStorage.getItem(ADMIN_SESSION_KEY) === 'true') {
-            createAdminOverlay();
-            return;
-        }
-
-        const password = window.prompt('Admin password:');
-        if (password === ADMIN_PASSWORD) {
-            window.sessionStorage.setItem(ADMIN_SESSION_KEY, 'true');
-            createAdminOverlay();
-            return;
-        }
-
-        if (password !== null) {
-            window.alert('Incorrect password.');
-        }
+        window.location.assign('/admin/');
     };
 
     const attachSecretAdminTrigger = function () {
