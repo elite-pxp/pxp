@@ -4,6 +4,21 @@ import { pathToFileURL } from 'node:url';
 
 const uploadsPlaylistId = 'UU1qFfHXbdgzy188ILJFw68Q';
 const snapshotPath = resolve('data/latest-youtube.json');
+const safeApiErrorCodes = new Set([
+  'API_KEY_HTTP_REFERRER_BLOCKED', 'API_KEY_INVALID', 'API_KEY_SERVICE_BLOCKED',
+  'SERVICE_DISABLED', 'quotaExceeded', 'dailyLimitExceeded', 'rateLimitExceeded',
+  'ipRefererBlocked', 'refererNotAllowed',
+]);
+
+async function getSafeApiErrorCode(response) {
+  try {
+    const error = (await response.json())?.error;
+    const codes = [error?.status, ...(Array.isArray(error?.errors) ? error.errors.map(item => item?.reason) : [])];
+    return codes.find(code => safeApiErrorCodes.has(code)) || '';
+  } catch {
+    return '';
+  }
+}
 
 export async function fetchLatestVideo(apiKey, fetcher = fetch) {
   if (!apiKey) throw new Error('YOUTUBE_API_KEY repository secret is missing.');
@@ -23,7 +38,8 @@ export async function fetchLatestVideo(apiKey, fetcher = fetch) {
     throw new Error('YouTube API request failed before a response; the previous snapshot is unchanged.');
   }
   if (!response.ok) {
-    throw new Error(`YouTube API returned HTTP ${response.status}; the previous snapshot is unchanged.`);
+    const code = await getSafeApiErrorCode(response);
+    throw new Error(`YouTube API returned HTTP ${response.status}${code ? ` (${code})` : ''}; the previous snapshot is unchanged.`);
   }
 
   let payload;

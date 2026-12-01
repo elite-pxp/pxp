@@ -8,7 +8,7 @@ This file is the human-readable history of user-requested website changes. Git r
 
 - Removed the embedded Google API key from the home-page script. Added a 30-minute/manual GitHub Actions refresh that stores only the video ID, title, and publish date in public JSON, keeps the last snapshot on API errors, commits only changed data, and requests one Pages build. Replaced the public client-side admin password gate with the GitHub-authenticated `/admin/` CMS route.
 - Visitor-facing location: Home-page video carousel; legacy admin entry on the fasting page and archived home page.
-- Validation and deployment: JavaScript syntax, workflow YAML, video filtering, failure preservation, no-op behavior, current-source secret scan, and diff checks passed. GitHub Actions execution and live verification pending; Pages settings were not available to this account, and no Google key restriction was changed.
+- Validation and deployment: JavaScript syntax, workflow YAML, video filtering, failure preservation, no-op behavior, current-source secret scan, and diff checks passed. Commit `207bf3a` was pushed; Pages run #407 succeeded and the live home page and JSON file were verified. Manual Actions run #1 reached YouTube but returned HTTP 403; this follow-up adds a sanitized error category for diagnosis. No Google key restriction was changed.
 - Files: `.github/workflows/refresh-latest-youtube.yml`, `scripts/refresh-latest-youtube.mjs`, `data/latest-youtube.json`, `app-v2.js`, `app.js`, `app-v1.js`, `index.html`, `index-v1.html`, `three-day-fasting-prayer.html`, `service-worker.js`, `CHANGELOG.md`
 
 ## 2026-12-01
