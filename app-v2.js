@@ -903,9 +903,14 @@ document.addEventListener('DOMContentLoaded', () => {
         heroVideoImage.src = 'https://img.youtube.com/vi/' + video.videoId + '/hqdefault.jpg';
         heroVideoImage.alt = title + ' video thumbnail';
         const dateEl = document.querySelector('[data-hero-slide]:first-child');
-        const publishedAt = Date.parse(video.publishedAt || '');
-        if (dateEl && Number.isFinite(publishedAt)) {
-          dateEl.dataset.caption = 'Latest Upload — ' + new Date(publishedAt).toLocaleDateString('en-US', {month: 'long', day: 'numeric', year: 'numeric'});
+        const displayDate = Date.parse(video.isUpcoming ? video.scheduledStartTime || '' : video.publishedAt || '');
+        if (dateEl && video.isUpcoming) {
+          dateEl.dataset.caption = 'Upcoming Live' + (Number.isFinite(displayDate)
+            ? ' — ' + new Date(displayDate).toLocaleDateString('en-US', {month: 'long', day: 'numeric', year: 'numeric'})
+            : '');
+          if (heroActiveIndex === 0 && heroCaption) heroCaption.textContent = dateEl.dataset.caption;
+        } else if (dateEl && Number.isFinite(displayDate)) {
+          dateEl.dataset.caption = 'Latest Upload — ' + new Date(displayDate).toLocaleDateString('en-US', {month: 'long', day: 'numeric', year: 'numeric'});
           if (heroActiveIndex === 0 && heroCaption) heroCaption.textContent = dateEl.dataset.caption;
         }
       })

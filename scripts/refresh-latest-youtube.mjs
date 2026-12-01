@@ -3,6 +3,7 @@ import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 const uploadsPlaylistId = 'UU1qFfHXbdgzy188ILJFw68Q';
+const channelId = 'UC1qFfHXbdgzy188ILJFw68Q';
 const snapshotPath = resolve('data/latest-youtube.json');
 const safeApiErrorCodes = new Set([
   'API_KEY_HTTP_REFERRER_BLOCKED', 'API_KEY_INVALID', 'API_KEY_SERVICE_BLOCKED',
@@ -23,6 +24,44 @@ async function getSafeApiErrorCode(response) {
 export async function fetchLatestVideo(apiKey, fetcher = fetch) {
   if (!apiKey) throw new Error('YOUTUBE_API_KEY repository secret is missing.');
 
+  const upcomingSearch = new URL('https://www.googleapis.com/youtube/v3/search');
+  upcomingSearch.search = new URLSearchParams({
+    part: 'snippet',
+    channelId,
+    eventType: 'upcoming',
+    type: 'video',
+    maxResults: '5',
+    order: 'date',
+  });
+
+  const upcomingResponse = await requestYouTube(upcomingSearch, apiKey, fetcher);
+  const upcomingItems = Array.isArray(upcomingResponse.items) ? upcomingResponse.items : [];
+  const upcomingIds = upcomingItems
+    .map(item => item?.id?.videoId)
+    .filter(videoId => typeof videoId === 'string' && /^[A-Za-z0-9_-]{11}$/.test(videoId));
+
+  if (upcomingIds.length) {
+    const detailsUrl = new URL('https://www.googleapis.com/youtube/v3/videos');
+    detailsUrl.search = new URLSearchParams({part: 'snippet,liveStreamingDetails', id: upcomingIds.join(',')});
+    const details = await requestYouTube(detailsUrl, apiKey, fetcher);
+    const now = Date.now();
+    const upcoming = (Array.isArray(details.items) ? details.items : [])
+      .map(item => ({item, start: Date.parse(item?.liveStreamingDetails?.scheduledStartTime || '')}))
+      .filter(({item, start}) => Number.isFinite(start) && start > now &&
+        typeof item?.id === 'string' && typeof item?.snippet?.title === 'string' && item.snippet.title.trim())
+      .sort((left, right) => left.start - right.start)[0];
+
+    if (upcoming) {
+      return {
+        videoId: upcoming.item.id,
+        title: upcoming.item.snippet.title.trim(),
+        publishedAt: null,
+        isUpcoming: true,
+        scheduledStartTime: new Date(upcoming.start).toISOString(),
+      };
+    }
+  }
+
   const url = new URL('https://www.googleapis.com/youtube/v3/playlistItems');
   url.search = new URLSearchParams({
     part: 'snippet',
@@ -30,26 +69,7 @@ export async function fetchLatestVideo(apiKey, fetcher = fetch) {
     maxResults: '5',
   });
 
-  let response;
-  try {
-    response = await fetcher(url, {
-      headers: {'X-Goog-Api-Key': apiKey},
-      signal: AbortSignal.timeout(15000),
-    });
-  } catch {
-    throw new Error('YouTube API request failed before a response; the previous snapshot is unchanged.');
-  }
-  if (!response.ok) {
-    const code = await getSafeApiErrorCode(response);
-    throw new Error(`YouTube API returned HTTP ${response.status}${code ? ` (${code})` : ''}; the previous snapshot is unchanged.`);
-  }
-
-  let payload;
-  try {
-    payload = await response.json();
-  } catch {
-    throw new Error('YouTube API returned invalid JSON; the previous snapshot is unchanged.');
-  }
+  const payload = await requestYouTube(url, apiKey, fetcher);
 
   const item = (Array.isArray(payload.items) ? payload.items : []).find(candidate => {
     const title = candidate?.snippet?.title;
@@ -64,7 +84,28 @@ export async function fetchLatestVideo(apiKey, fetcher = fetch) {
   if (!title.trim() || !Number.isFinite(Date.parse(publishedAt || ''))) {
     throw new Error('YouTube API returned incomplete video details; the previous snapshot is unchanged.');
   }
-  return {videoId, title: title.trim(), publishedAt};
+  return {videoId, title: title.trim(), publishedAt, isUpcoming: false, scheduledStartTime: null};
+}
+
+async function requestYouTube(url, apiKey, fetcher) {
+  let response;
+  try {
+    response = await fetcher(url, {
+      headers: {'X-Goog-Api-Key': apiKey},
+      signal: AbortSignal.timeout(15000),
+    });
+  } catch {
+    throw new Error('YouTube API request failed before a response; the previous snapshot is unchanged.');
+  }
+  if (!response.ok) {
+    const code = await getSafeApiErrorCode(response);
+    throw new Error(`YouTube API returned HTTP ${response.status}${code ? ` (${code})` : ''}; the previous snapshot is unchanged.`);
+  }
+  try {
+    return await response.json();
+  } catch {
+    throw new Error('YouTube API returned invalid JSON; the previous snapshot is unchanged.');
+  }
 }
 
 export async function writeSnapshot(path, video) {

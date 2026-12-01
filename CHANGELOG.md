@@ -4,6 +4,15 @@ This file is the human-readable history of user-requested website changes. Git r
 
 ## 2026-12-01
 
+### Feature the next scheduled YouTube live
+
+- Set the supplied “We're Back! | REMEMBER Week 1: Remember the Lord, and Fight” stream as the featured hero video. Updated the 30-minute/manual refresh to prefer the channel's next scheduled live, then fall back to its latest published upload; the API key remains in the GitHub Actions secret and is sent only in a request header.
+- Visitor-facing location: Home-page video carousel and its embedded player.
+- Validation and deployment: Node syntax, mocked upcoming-live selection and API-key header handling, public JSON validation, secret scan, and diff checks pending; deployment and workflow run not yet verified.
+- Files: `scripts/refresh-latest-youtube.mjs`, `data/latest-youtube.json`, `app-v2.js`, `index.html`, `CHANGELOG.md`
+
+## 2026-12-01
+
 ### Keep the YouTube API key out of request URLs
 
 - Send the secret API key in the YouTube request header so it is not exposed in URL logs or query strings. The key remains limited to the GitHub Actions secret and is not written into the public video snapshot.
