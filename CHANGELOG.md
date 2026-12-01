@@ -6,9 +6,9 @@ This file is the human-readable history of user-requested website changes. Git r
 
 ### Add December 1 study notes
 
-- Connected the supplied “Dec 1, 2026” PDF to the December 1 session in both the public monthly-series popup and Superfan Access.
+- Connected the supplied “Dec 1, 2026” PDF to the December 1 session in both the public monthly-series popup and Superfan Access, including the public “Preview Study Notes” action.
 - Visitor-facing location: Home page → December REVIEW session → Preview Study Notes; Superfan Access → December → December 1 Study Notes.
-- Validation and deployment: JavaScript syntax, video-to-note matching, Drive URL wiring in both views, cache versions, and diff checks passed; deployment pending push to `main`.
+- Validation and deployment: JavaScript syntax, public preview action, video-to-note matching, Drive URL wiring in both views, cache versions, and diff checks passed; deployment pending push to `main`.
 - Files: `app-v2.js`, `index.html`, `study-note/study-notes.js`, `study-note/index.html`, `CHANGELOG.md`.
 
 ## 2026-12-02
