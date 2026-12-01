@@ -8,7 +8,7 @@ This file is the human-readable history of user-requested website changes. Git r
 
 - Set the supplied “We're Back! | REMEMBER Week 1: Remember the Lord, and Fight” stream as the featured hero video. Updated the 30-minute/manual refresh to prefer the channel's next scheduled live, then fall back to its latest published upload; the API key remains in the GitHub Actions secret and is sent only in a request header.
 - Visitor-facing location: Home-page video carousel and its embedded player.
-- Validation and deployment: Node syntax, mocked upcoming-live selection and API-key header handling, public JSON validation, secret scan, and diff checks pending; deployment and workflow run not yet verified.
+- Validation and deployment: Node syntax, mocked upcoming-live selection and latest-upload fallback, API-key header handling, public JSON validation, current-source key-pattern scan, and diff checks passed. Commit `180c41e` pushed; Pages published the supplied live JSON and thumbnail. A live caption-scope issue was found during page verification and is being corrected; the scheduled API workflow still needs a successful run under the existing key restriction.
 - Files: `scripts/refresh-latest-youtube.mjs`, `data/latest-youtube.json`, `app-v2.js`, `index.html`, `CHANGELOG.md`
 
 ## 2026-12-01

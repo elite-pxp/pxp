@@ -760,8 +760,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const heroFlyer = heroCarousel?.querySelector('[data-event-slide]');
   const heroFlyerEnd = eventEnd;
   const reducedHeroMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let heroActiveIndex = 0;
   if (heroCarousel && heroTrack && heroSlides.length) {
-    let heroActiveIndex = 0;
     let heroScrollTimer;
     let heroRotationTimer;
     let heroInteraction = false;
