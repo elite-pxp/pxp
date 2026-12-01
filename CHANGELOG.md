@@ -2,6 +2,15 @@
 
 This file is the human-readable history of user-requested website changes. Git remains the complete technical history. New entries are added at the top and use Asia/Manila dates.
 
+## 2026-12-02
+
+### Open the December REVIEW series
+
+- Replaced the December “Coming Soon” card with an active series card and added the supplied December 1 YouTube live as its first embedded video.
+- Visitor-facing location: Home page → 365 Days of Transformation carousel → December REVIEW card and series popup.
+- Validation and deployment: JavaScript syntax, December card/video wiring, cache version, and diff checks passed; deployment pending push to `main`.
+- Files: `app-v2.js`, `index.html`, `CHANGELOG.md`. The matching Google Drive study-note link was not supplied, so no study-note entry was added.
+
 ## 2026-12-01
 
 ### Feature the next scheduled YouTube live
