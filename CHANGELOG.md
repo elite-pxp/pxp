@@ -8,8 +8,8 @@ This file is the human-readable history of user-requested website changes. Git r
 
 - Send the secret API key in the YouTube request header so it is not exposed in URL logs or query strings. The key remains limited to the GitHub Actions secret and is not written into the public video snapshot.
 - Visitor-facing location: Home-page video carousel data refresh; no visual change.
-- Validation and deployment: Node syntax, mocked header-only request, current-tree Gitleaks scan, and diff checks passed. Push will trigger Pages deployment; live verification is pending. Existing Git history still contains the previously exposed key and requires separately approved history cleanup; current website source contains no key-shaped value.
-- Files: `scripts/refresh-latest-youtube.mjs`, `CHANGELOG.md`
+- Validation and deployment: Node syntax, mocked header-only request, current-tree and rewritten-history Gitleaks scans, and diff checks passed. The old key was reported deleted by the user but could not be independently checked in Google Cloud. A push will trigger Pages deployment; post-rewrite live verification is pending. The 30-minute/manual refresh still needs a compatible runner setup for the current website restriction; previous refresh attempts returned HTTP 403 and no restriction was weakened.
+- Files: `scripts/refresh-latest-youtube.mjs`, `CHANGELOG.md`; historical copies scrubbed from `page-2.html`, `app-v2.js`, and `index.html`.
 
 ## 2026-12-01
 
