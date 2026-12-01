@@ -2,6 +2,16 @@
 
 ## 2026-12-02
 
+### Correct the December 1 study-notes file
+
+- Replaced the outdated December 1 Drive file with the supplied file in both the public monthly-series entry and Superfan archive.
+- Visitor-facing location: Home page → December REVIEW → December 1 Study Notes; Superfan Access → December → December 1 Study Notes.
+- Validation and deployment: JavaScript syntax, link matching, cache-busting references, and diff checks passed; deployment will be initiated by the `main` push.
+- Files: `app-v2.js`, `index.html`, `study-note/study-notes.js`, `study-note/index.html`, `CHANGELOG.md`.
+
+
+## 2026-12-02
+
 ### Add the missing November month and a blank study-note preview
 
 - Added November to the Study Notes Library month list and changed the reader to wait for a visitor to select a note. Empty months now show a clear message.
