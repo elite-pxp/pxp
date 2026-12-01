@@ -4,6 +4,15 @@ This file is the human-readable history of user-requested website changes. Git r
 
 ## 2026-12-02
 
+### Open December in Superfan Access
+
+- Enabled the December month with the supplied YouTube video. The video is available in the month popup; the study-note area remains pending its matching Drive link.
+- Visitor-facing location: Home page → Superfan Access → December month and session popup.
+- Validation and deployment: JavaScript syntax, December video data and empty-note messaging, cache version, and diff checks passed; deployment pending push to `main`.
+- Files: `study-note/study-notes.js`, `study-note/index.html`, `CHANGELOG.md`.
+
+## 2026-12-02
+
 ### Open the December REVIEW series
 
 - Replaced the December “Coming Soon” card with an active series card and added the supplied December 1 YouTube live as its first embedded video.
