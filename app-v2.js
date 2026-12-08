@@ -88,7 +88,8 @@ document.addEventListener('DOMContentLoaded', () => {
     november: { name:'November', series:'NOVEMBER LIVE', theme:'Trust God while being still.', sessions:[], videos:[
       ['https://assets.cdn.filesafe.space/CS4NGSgWYVqwkUR4I0Zh/media/6ae9e26ffb31f444f2fd4a24.mp4','God is teaching us to trust Him while being still.','November 3, 2026','Watch the November 3 live session and grow in trust as you wait on God.'] ]},
     december: { name:'December', series:'REVIEW', theme:'Remember What God Started.', sessions:[], videos:[
-      ['ZSaqLvLay5U',"We're Back! | REMEMBER Week 1: Remember the Lord, and Fight",'December 1, 2026','Watch the opening REVIEW session and remember what God started.'] ]},
+      ['ZSaqLvLay5U',"We're Back! | REMEMBER Week 1: Remember the Lord, and Fight",'December 1, 2026','Watch the opening REVIEW session and remember what God started.'],
+      ['Evi9TYyYZp8','Teaching Tuesday | REMEMBER Week 2 | What God Started, He Will Finish','December 8, 2026','Watch the December 8 REVIEW session and continue the REMEMBER series.'] ]},
     august: { name:'August', series:'REFLECT', theme:'See Clearly. Live Intentionally.', videos:[
       ['fDxOYQK8YJg','The Mirror, Seeing Yourself the Way God Sees You','August 4, 2026',"Look into the mirror of God\u2019s Word and allow the Holy Spirit to transform your heart."],
       ['cs00kGDEXew','REFLECT Week 2: REVEAL — Who Am I Really?','August 11, 2026',"Replace earthly labels with Heaven's language and receive your identity in Christ."],

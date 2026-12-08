@@ -2,6 +2,15 @@
 
 ## 2026-12-08
 
+### Add the December 8 REVIEW session card
+
+- Added the supplied REMEMBER Week 2 live to the December series popup, matching the existing embedded-video card style and preserving the December 1 session.
+- Visitor-facing location: Home page → 365 Days of Transformation → December REVIEW → session videos.
+- Validation and deployment: JavaScript syntax, card data, cache-busting reference, and diff checks passed; deployment pending push to `main` and live verification. Study-note link for this session has not been supplied.
+- Files: `app-v2.js`, `index.html`, `CHANGELOG.md`.
+
+## 2026-12-08
+
 ### Keep the featured YouTube video fresh when the API key is runner-blocked
 
 - Added a fallback to the channel’s public feed when GitHub Actions cannot use the YouTube API key, so a failed API request no longer leaves the home-page hero stuck on an older video. Feed errors preserve the last successful snapshot. Changes to the refresh script or workflow now trigger an immediate refresh; ordinary snapshot updates do not retrigger it.
