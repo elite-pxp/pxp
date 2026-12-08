@@ -6,7 +6,7 @@
 
 - Replaced the visitor-facing December “REVIEW” label with “REMEMBER” in the home-page card, session popup, and Superfan month view. Updated the popup heading and descriptions to fit the new series name.
 - Visitor-facing location: Home page → December series card and popup; Superfan Access → Study Notes → December.
-- Validation and deployment: JavaScript syntax, December labels and session content, cache-busting references, and diff checks passed; deployment pending push to `main` and live verification.
+- Validation and deployment: JavaScript syntax, December labels and session content, cache-busting references, and diff checks passed. Commit `e8a0558` was pushed; GitHub Pages run `48078278146` succeeded. Live checks confirmed the main popup heading says “REMEMBER: What God Started, He Will Finish” and the Study Notes month tile says REMEMBER.
 - Files: `index.html`, `app-v2.js`, `study-note/study-notes.js`, `study-note/index.html`, `CHANGELOG.md`.
 
 ## 2026-12-08
