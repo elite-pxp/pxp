@@ -6,7 +6,7 @@
 
 - Added a fallback to the channel’s public feed when GitHub Actions cannot use the YouTube API key, so a failed API request no longer leaves the home-page hero stuck on an older video. Feed errors preserve the last successful snapshot. Changes to the refresh script or workflow now trigger an immediate refresh; ordinary snapshot updates do not retrigger it.
 - Visitor-facing location: Home page → featured video carousel and embedded player.
-- Validation and deployment: mocked API-blocked/feed-success and dual-failure snapshot-preservation checks, JavaScript syntax, workflow path/trigger review, and diff checks passed; deployment pending push and Actions/Pages verification.
+- Validation and deployment: mocked API-blocked/feed-success and dual-failure snapshot-preservation checks, JavaScript syntax, workflow YAML parsing, trigger-path review, and diff checks passed. Scheduled workflow run #17 updated the snapshot; push-triggered run #18 completed without a duplicate update. GitHub Pages run #426 succeeded, and the live home-page hero plus public JSON were verified with the new video. Latest code commit: `b119b3f`.
 - Files: `.github/workflows/refresh-latest-youtube.yml`, `scripts/refresh-latest-youtube.mjs`, `CHANGELOG.md`.
 
 ## 2026-12-02
