@@ -6,7 +6,7 @@
 
 - Added the December 8 REMEMBER Week 2 video to the December session list, preserving the December 1 video and study note. The new session’s study-note entry is left unset until its matching Drive link is supplied.
 - Visitor-facing location: Superfan Access → Study Notes → December.
-- Validation and deployment: JavaScript syntax, December video list, session date label, cache-busting reference, and diff checks passed; deployment pending push to main and live verification.
+- Validation and deployment: JavaScript syntax, December video list, session date label, cache-busting reference, and diff checks passed. Commit `d77b2d7` was pushed; GitHub Pages run `48069968331` succeeded, and the live December Study Notes popup was verified with both videos. The new study-note link has not been supplied.
 - Files: study-note/study-notes.js, study-note/index.html, CHANGELOG.md.
 
 ## 2026-12-08
