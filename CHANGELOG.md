@@ -2,6 +2,15 @@
 
 ## 2026-12-08
 
+### Add the new December video to Study Notes
+
+- Added the December 8 REMEMBER Week 2 video to the December session list, preserving the December 1 video and study note. The new session’s study-note entry is left unset until its matching Drive link is supplied.
+- Visitor-facing location: Superfan Access → Study Notes → December.
+- Validation and deployment: JavaScript syntax, December video list, session date label, cache-busting reference, and diff checks passed; deployment pending push to main and live verification.
+- Files: study-note/study-notes.js, study-note/index.html, CHANGELOG.md.
+
+## 2026-12-08
+
 ### Add the December 8 REVIEW session card
 
 - Added the supplied REMEMBER Week 2 live to the December series popup, matching the existing embedded-video card style and preserving the December 1 session.
