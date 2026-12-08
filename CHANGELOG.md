@@ -2,6 +2,15 @@
 
 ## 2026-12-08
 
+### Add the December 8 study-notes link
+
+- Connected the supplied Drive note to the December 8 REMEMBER Week 2 video in the main REVIEW popup and Superfan Study Notes archive. The December 1 video and note remain available.
+- Visitor-facing location: Home page → December REVIEW → December 8 Study Notes; Superfan Access → Study Notes → December.
+- Validation and deployment: JavaScript syntax, matching video/date/note data, cache-busting references, and diff checks passed; deployment pending push to `main` and live verification.
+- Files: `app-v2.js`, `index.html`, `study-note/study-notes.js`, `study-note/index.html`, `CHANGELOG.md`.
+
+## 2026-12-08
+
 ### Add the new December video to Study Notes
 
 - Added the December 8 REMEMBER Week 2 video to the December session list, preserving the December 1 video and study note. The new session’s study-note entry is left unset until its matching Drive link is supplied.
