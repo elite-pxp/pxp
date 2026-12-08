@@ -6,7 +6,7 @@
 
 - Connected the supplied Drive note to the December 8 REMEMBER Week 2 video in the main REVIEW popup and Superfan Study Notes archive. The December 1 video and note remain available.
 - Visitor-facing location: Home page → December REVIEW → December 8 Study Notes; Superfan Access → Study Notes → December.
-- Validation and deployment: JavaScript syntax, matching video/date/note data, cache-busting references, and diff checks passed; deployment pending push to `main` and live verification.
+- Validation and deployment: JavaScript syntax, matching video/date/note data, cache-busting references, and diff checks passed. Commit `8f06b33` was pushed; GitHub Pages run `48071476200` succeeded. The live REVIEW popup shows the December 8 study-note action, and the Superfan December archive shows two notes and previews the supplied Drive file.
 - Files: `app-v2.js`, `index.html`, `study-note/study-notes.js`, `study-note/index.html`, `CHANGELOG.md`.
 
 ## 2026-12-08
