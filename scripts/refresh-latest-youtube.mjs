@@ -11,6 +11,22 @@ const safeApiErrorCodes = new Set([
   'ipRefererBlocked', 'refererNotAllowed',
 ]);
 
+function decodeXml(value) {
+  const entities = {amp: '&', lt: '<', gt: '>', quot: '"', apos: "'"};
+  return value.replace(/&(#x[\da-f]+|#\d+|amp|lt|gt|quot|apos);/gi, (match, entity) => {
+    if (entity[0] !== '#') return entities[entity.toLowerCase()] ?? match;
+    const codePoint = entity[1].toLowerCase() === 'x'
+      ? Number.parseInt(entity.slice(2), 16)
+      : Number.parseInt(entity.slice(1), 10);
+    return Number.isInteger(codePoint) && codePoint >= 0 && codePoint <= 0x10ffff ? String.fromCodePoint(codePoint) : match;
+  });
+}
+
+function readXmlTag(xml, tag) {
+  const escapedTag = tag.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return xml.match(new RegExp(`<${escapedTag}>([\\s\\S]*?)</${escapedTag}>`))?.[1]?.trim() || '';
+}
+
 async function getSafeApiErrorCode(response) {
   try {
     const error = (await response.json())?.error;
@@ -22,8 +38,19 @@ async function getSafeApiErrorCode(response) {
 }
 
 export async function fetchLatestVideo(apiKey, fetcher = fetch) {
-  if (!apiKey) throw new Error('YOUTUBE_API_KEY repository secret is missing.');
+  if (apiKey) {
+    try {
+      return await fetchLatestVideoFromApi(apiKey, fetcher);
+    } catch (error) {
+      // Fall back to the public channel feed when GitHub-hosted runners are blocked by key referrer restrictions.
+      console.warn(`YouTube API unavailable; using the public channel feed. ${error.message}`);
+    }
+  }
 
+  return fetchLatestVideoFromFeed(fetcher);
+}
+
+async function fetchLatestVideoFromApi(apiKey, fetcher) {
   const upcomingSearch = new URL('https://www.googleapis.com/youtube/v3/search');
   upcomingSearch.search = new URLSearchParams({
     part: 'snippet',
@@ -85,6 +112,37 @@ export async function fetchLatestVideo(apiKey, fetcher = fetch) {
     throw new Error('YouTube API returned incomplete video details; the previous snapshot is unchanged.');
   }
   return {videoId, title: title.trim(), publishedAt, isUpcoming: false, scheduledStartTime: null};
+}
+
+async function fetchLatestVideoFromFeed(fetcher) {
+  const url = new URL('https://www.youtube.com/feeds/videos.xml');
+  url.searchParams.set('channel_id', channelId);
+
+  let response;
+  try {
+    response = await fetcher(url, {headers: {Accept: 'application/atom+xml'}, signal: AbortSignal.timeout(15000)});
+  } catch {
+    throw new Error('The public YouTube channel feed could not be reached; the previous snapshot is unchanged.');
+  }
+  if (!response.ok) throw new Error(`The public YouTube channel feed returned HTTP ${response.status}; the previous snapshot is unchanged.`);
+
+  let xml;
+  try {
+    xml = await response.text();
+  } catch {
+    throw new Error('The public YouTube channel feed could not be read; the previous snapshot is unchanged.');
+  }
+
+  const entries = [...xml.matchAll(/<entry>([\s\S]*?)<\/entry>/g)].map(match => match[1]);
+  const entry = entries.map(item => ({
+    videoId: readXmlTag(item, 'yt:videoId'),
+    title: decodeXml(readXmlTag(item, 'title')),
+    publishedAt: readXmlTag(item, 'published'),
+  })).find(item => /^[A-Za-z0-9_-]{11}$/.test(item.videoId) &&
+    item.title && !item.title.toLowerCase().includes('#shorts') && Number.isFinite(Date.parse(item.publishedAt)));
+
+  if (!entry) throw new Error('The public YouTube channel feed had no valid recent video; the previous snapshot is unchanged.');
+  return {...entry, isUpcoming: false, scheduledStartTime: null};
 }
 
 async function requestYouTube(url, apiKey, fetcher) {

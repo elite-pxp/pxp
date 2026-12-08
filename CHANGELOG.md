@@ -1,5 +1,14 @@
 # PXP Website Change Log
 
+## 2026-12-08
+
+### Keep the featured YouTube video fresh when the API key is runner-blocked
+
+- Added a fallback to the channel’s public feed when GitHub Actions cannot use the YouTube API key, so a failed API request no longer leaves the home-page hero stuck on an older video. Feed errors preserve the last successful snapshot.
+- Visitor-facing location: Home page → featured video carousel and embedded player.
+- Validation and deployment: mocked API-blocked/feed-success and dual-failure snapshot-preservation checks, JavaScript syntax, and diff checks passed; deployment pending push and Actions/Pages verification.
+- Files: `scripts/refresh-latest-youtube.mjs`, `CHANGELOG.md`.
+
 ## 2026-12-02
 
 ### Correct the December 1 study-notes file
