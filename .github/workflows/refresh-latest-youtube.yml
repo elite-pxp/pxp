@@ -1,6 +1,11 @@
 name: Refresh latest YouTube video
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/refresh-latest-youtube.yml'
+      - 'scripts/refresh-latest-youtube.mjs'
   schedule:
     - cron: '*/30 * * * *'
   workflow_dispatch:
