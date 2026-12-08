@@ -6,7 +6,7 @@
 
 - Added the supplied REMEMBER Week 2 live to the December series popup, matching the existing embedded-video card style and preserving the December 1 session.
 - Visitor-facing location: Home page → 365 Days of Transformation → December REVIEW → session videos.
-- Validation and deployment: JavaScript syntax, card data, cache-busting reference, and diff checks passed; deployment pending push to `main` and live verification. Study-note link for this session has not been supplied.
+- Validation and deployment: JavaScript syntax, card data, cache-busting reference, and diff checks passed. Commit `ce8c190` was pushed; GitHub Pages run `48067042670` succeeded, and the live December popup was verified showing both embedded sessions. Study-note link for this session has not been supplied.
 - Files: `app-v2.js`, `index.html`, `CHANGELOG.md`.
 
 ## 2026-12-08
