@@ -70,7 +70,7 @@ async function fetchLatestVideoFromApi(apiKey, fetcher, previousSnapshot) {
   const item = (Array.isArray(payload.items) ? payload.items : []).find(candidate => {
     const title = candidate?.snippet?.title;
     const videoId = candidate?.snippet?.resourceId?.videoId;
-    return typeof title === 'string' && !title.toLowerCase().includes('#shorts') &&
+    return typeof title === 'string' && title.trim() &&
       typeof videoId === 'string' && /^[A-Za-z0-9_-]{11}$/.test(videoId);
   });
   if (!item) throw new Error('YouTube API returned no valid recent video; the previous snapshot is unchanged.');
@@ -180,7 +180,7 @@ async function fetchLatestVideoFromFeed(fetcher) {
     title: decodeXml(readXmlTag(item, 'title')),
     publishedAt: readXmlTag(item, 'published'),
   })).find(item => /^[A-Za-z0-9_-]{11}$/.test(item.videoId) &&
-    item.title && !item.title.toLowerCase().includes('#shorts') && Number.isFinite(Date.parse(item.publishedAt)));
+    item.title && Number.isFinite(Date.parse(item.publishedAt)));
 
   if (!entry) throw new Error('The public YouTube channel feed had no valid recent video; the previous snapshot is unchanged.');
   return {...entry, isUpcoming: false, scheduledStartTime: null};

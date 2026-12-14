@@ -7,7 +7,7 @@ on:
       - '.github/workflows/refresh-latest-youtube.yml'
       - 'scripts/refresh-latest-youtube.mjs'
   schedule:
-    - cron: '*/30 * * * *'
+    - cron: '13,43 * * * *'
   workflow_dispatch:
 
 permissions:
