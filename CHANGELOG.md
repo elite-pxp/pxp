@@ -1,5 +1,22 @@
 # PXP Website Change Log
 
+## 2026-12-15
+
+### Remove the old thumbnail during homepage loading
+
+- The homepage hero waits for video selection before displaying its preview. It checks the monthly library for a newer dated video and uses the library if the channel snapshot fails.
+- Files: `app-v2.js`, `index.html`, `CHANGELOG.md`.
+- Deployment pending. Includes the unpublished December 11 carousel changes.
+
+## 2026-12-11
+
+### Show latest, live, and upcoming YouTube videos in the hero
+
+- Updated the homepage hero to support separate slides for the newest upload, a live stream in progress, and the next scheduled live. The video snapshot updater now records these streams independently and retries temporary failures from YouTube’s public feed.
+- Visitor-facing location: Home page → featured video carousel.
+- Validation and deployment: `node --check` passed for both JavaScript files, and `git diff --check` passed. The scheduled updater currently receives HTTP 403 from the YouTube Data API and HTTP 503 from the public feed. Publishing this change will retry the feed and refresh the latest upload when it responds; active and scheduled live discovery still requires valid YouTube Data API access. Deployment status: pending.
+- Files: `app-v2.js`, `index.html`, `scripts/refresh-latest-youtube.mjs`, `CHANGELOG.md`.
+
 ## 2026-12-08
 
 ### Rename the December series to REMEMBER

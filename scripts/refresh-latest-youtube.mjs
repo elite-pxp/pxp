@@ -37,57 +37,26 @@ async function getSafeApiErrorCode(response) {
   }
 }
 
-export async function fetchLatestVideo(apiKey, fetcher = fetch) {
+export async function fetchLatestVideo(apiKey, fetcher = fetch, previousSnapshot = null) {
   if (apiKey) {
     try {
-      return await fetchLatestVideoFromApi(apiKey, fetcher);
+      return await fetchLatestVideoFromApi(apiKey, fetcher, previousSnapshot);
     } catch (error) {
       // Fall back to the public channel feed when GitHub-hosted runners are blocked by key referrer restrictions.
       console.warn(`YouTube API unavailable; using the public channel feed. ${error.message}`);
+      return {...await fetchLatestVideoFromFeed(fetcher), live: null, upcoming: null, broadcastLookupUnavailable: true};
     }
   }
 
-  return fetchLatestVideoFromFeed(fetcher);
+  return {...await fetchLatestVideoFromFeed(fetcher), live: null, upcoming: null, broadcastLookupUnavailable: true};
 }
 
-async function fetchLatestVideoFromApi(apiKey, fetcher) {
-  const upcomingSearch = new URL('https://www.googleapis.com/youtube/v3/search');
-  upcomingSearch.search = new URLSearchParams({
-    part: 'snippet',
-    channelId,
-    eventType: 'upcoming',
-    type: 'video',
-    maxResults: '5',
-    order: 'date',
-  });
-
-  const upcomingResponse = await requestYouTube(upcomingSearch, apiKey, fetcher);
-  const upcomingItems = Array.isArray(upcomingResponse.items) ? upcomingResponse.items : [];
-  const upcomingIds = upcomingItems
-    .map(item => item?.id?.videoId)
-    .filter(videoId => typeof videoId === 'string' && /^[A-Za-z0-9_-]{11}$/.test(videoId));
-
-  if (upcomingIds.length) {
-    const detailsUrl = new URL('https://www.googleapis.com/youtube/v3/videos');
-    detailsUrl.search = new URLSearchParams({part: 'snippet,liveStreamingDetails', id: upcomingIds.join(',')});
-    const details = await requestYouTube(detailsUrl, apiKey, fetcher);
-    const now = Date.now();
-    const upcoming = (Array.isArray(details.items) ? details.items : [])
-      .map(item => ({item, start: Date.parse(item?.liveStreamingDetails?.scheduledStartTime || '')}))
-      .filter(({item, start}) => Number.isFinite(start) && start > now &&
-        typeof item?.id === 'string' && typeof item?.snippet?.title === 'string' && item.snippet.title.trim())
-      .sort((left, right) => left.start - right.start)[0];
-
-    if (upcoming) {
-      return {
-        videoId: upcoming.item.id,
-        title: upcoming.item.snippet.title.trim(),
-        publishedAt: null,
-        isUpcoming: true,
-        scheduledStartTime: new Date(upcoming.start).toISOString(),
-      };
-    }
-  }
+async function fetchLatestVideoFromApi(apiKey, fetcher, previousSnapshot) {
+  const cachedBroadcast = previousSnapshot?.upcoming || (previousSnapshot?.isUpcoming ? previousSnapshot : null) || previousSnapshot?.live;
+  const [upcoming, live] = await Promise.all([
+    fetchUpcomingBroadcast(apiKey, fetcher),
+    fetchCurrentBroadcast(apiKey, fetcher, cachedBroadcast),
+  ]);
 
   const url = new URL('https://www.googleapis.com/youtube/v3/playlistItems');
   url.search = new URLSearchParams({
@@ -111,7 +80,72 @@ async function fetchLatestVideoFromApi(apiKey, fetcher) {
   if (!title.trim() || !Number.isFinite(Date.parse(publishedAt || ''))) {
     throw new Error('YouTube API returned incomplete video details; the previous snapshot is unchanged.');
   }
-  return {videoId, title: title.trim(), publishedAt, isUpcoming: false, scheduledStartTime: null};
+  const latest = {videoId, title: title.trim(), publishedAt, isUpcoming: false, scheduledStartTime: null};
+  return {
+    ...latest,
+    live: live?.videoId === latest.videoId ? null : live,
+    upcoming: [live?.videoId, latest.videoId].includes(upcoming?.videoId) ? null : upcoming,
+  };
+}
+
+async function fetchUpcomingBroadcast(apiKey, fetcher) {
+  const eventType = 'upcoming';
+  const searchUrl = new URL('https://www.googleapis.com/youtube/v3/search');
+  searchUrl.search = new URLSearchParams({part: 'snippet', channelId, eventType, type: 'video', maxResults: '5', order: 'date'});
+  const search = await requestYouTube(searchUrl, apiKey, fetcher);
+  const ids = (Array.isArray(search.items) ? search.items : [])
+    .map(item => item?.id?.videoId)
+    .filter(videoId => typeof videoId === 'string' && /^[A-Za-z0-9_-]{11}$/.test(videoId));
+  if (!ids.length) return null;
+
+  const detailsUrl = new URL('https://www.googleapis.com/youtube/v3/videos');
+  detailsUrl.search = new URLSearchParams({part: 'snippet,liveStreamingDetails', id: ids.join(',')});
+  const details = await requestYouTube(detailsUrl, apiKey, fetcher);
+  const now = Date.now();
+  const broadcasts = (Array.isArray(details.items) ? details.items : []).map(item => {
+    const stream = item?.liveStreamingDetails || {};
+    const start = Date.parse(eventType === 'live' ? stream.actualStartTime || '' : stream.scheduledStartTime || '');
+    const end = Date.parse(stream.actualEndTime || '');
+    return {item, start, end};
+  }).filter(({item, start, end}) => Number.isFinite(start) &&
+    typeof item?.id === 'string' && typeof item?.snippet?.title === 'string' && item.snippet.title.trim() &&
+    start > now)
+    .sort((left, right) => left.start - right.start);
+  const broadcast = broadcasts[0];
+  if (!broadcast) return null;
+
+  return {
+    videoId: broadcast.item.id,
+    title: broadcast.item.snippet.title.trim(),
+    publishedAt: null,
+    isUpcoming: eventType === 'upcoming',
+    scheduledStartTime: eventType === 'upcoming' ? new Date(broadcast.start).toISOString() : null,
+    actualStartTime: null,
+    actualEndTime: null,
+  };
+}
+
+async function fetchCurrentBroadcast(apiKey, fetcher, cachedBroadcast) {
+  const videoId = cachedBroadcast?.videoId;
+  if (typeof videoId !== 'string' || !/^[A-Za-z0-9_-]{11}$/.test(videoId)) return null;
+  const detailsUrl = new URL('https://www.googleapis.com/youtube/v3/videos');
+  detailsUrl.search = new URLSearchParams({part: 'snippet,liveStreamingDetails', id: videoId});
+  const details = await requestYouTube(detailsUrl, apiKey, fetcher);
+  const item = Array.isArray(details.items) ? details.items[0] : null;
+  const stream = item?.liveStreamingDetails || {};
+  const start = Date.parse(stream.actualStartTime || '');
+  const end = Date.parse(stream.actualEndTime || '');
+  if (!Number.isFinite(start) || start > Date.now() || (Number.isFinite(end) && end <= Date.now()) ||
+    typeof item?.snippet?.title !== 'string' || !item.snippet.title.trim()) return null;
+  return {
+    videoId: item.id,
+    title: item.snippet.title.trim(),
+    publishedAt: null,
+    isUpcoming: false,
+    scheduledStartTime: null,
+    actualStartTime: new Date(start).toISOString(),
+    actualEndTime: Number.isFinite(end) ? new Date(end).toISOString() : null,
+  };
 }
 
 async function fetchLatestVideoFromFeed(fetcher) {
@@ -119,12 +153,19 @@ async function fetchLatestVideoFromFeed(fetcher) {
   url.searchParams.set('channel_id', channelId);
 
   let response;
-  try {
-    response = await fetcher(url, {headers: {Accept: 'application/atom+xml'}, signal: AbortSignal.timeout(15000)});
-  } catch {
-    throw new Error('The public YouTube channel feed could not be reached; the previous snapshot is unchanged.');
+  let lastError;
+  for (let attempt = 0; attempt < 4; attempt += 1) {
+    try {
+      response = await fetcher(url, {headers: {Accept: 'application/atom+xml'}, signal: AbortSignal.timeout(15000)});
+      if (response.ok) break;
+      lastError = new Error(`HTTP ${response.status}`);
+      if (response.status < 500 && response.status !== 429) break;
+    } catch (error) {
+      lastError = error;
+    }
+    if (attempt < 3) await new Promise(resolve => setTimeout(resolve, 500 * (2 ** attempt)));
   }
-  if (!response.ok) throw new Error(`The public YouTube channel feed returned HTTP ${response.status}; the previous snapshot is unchanged.`);
+  if (!response?.ok) throw new Error(`The public YouTube channel feed failed after retries (${lastError?.message || 'network error'}); the previous snapshot is unchanged.`);
 
   let xml;
   try {
@@ -184,8 +225,25 @@ export async function writeSnapshot(path, video) {
 }
 
 async function main() {
-  const video = await fetchLatestVideo(process.env.YOUTUBE_API_KEY);
-  const changed = await writeSnapshot(snapshotPath, video);
+  let previousSnapshot = null;
+  try {
+    previousSnapshot = JSON.parse(await readFile(snapshotPath, 'utf8'));
+  } catch (error) {
+    if (error.code !== 'ENOENT') console.warn('Could not read the previous video snapshot.');
+  }
+  const video = await fetchLatestVideo(process.env.YOUTUBE_API_KEY, fetch, previousSnapshot);
+  const {broadcastLookupUnavailable, ...snapshot} = video;
+  if (broadcastLookupUnavailable) {
+    const now = Date.now();
+    const previousLive = previousSnapshot?.live;
+    const previousUpcoming = previousSnapshot?.upcoming || (previousSnapshot?.isUpcoming ? previousSnapshot : null);
+    snapshot.live = previousLive && Date.parse(previousLive.actualStartTime || '') > now - 24 * 60 * 60 * 1000 &&
+      (!Number.isFinite(Date.parse(previousLive.actualEndTime || '')) || Date.parse(previousLive.actualEndTime) > now)
+      ? previousLive : null;
+    snapshot.upcoming = previousUpcoming && Date.parse(previousUpcoming.scheduledStartTime || '') > now
+      ? previousUpcoming : null;
+  }
+  const changed = await writeSnapshot(snapshotPath, snapshot);
   if (process.env.GITHUB_OUTPUT) {
     await writeFile(process.env.GITHUB_OUTPUT, `changed=${changed}\n`, {flag: 'a'});
   }
