@@ -2,6 +2,12 @@
 
 ## 2026-12-15
 
+### Connect December 15 study notes
+
+- Linked the REMEMBER Week 3 document on the homepage and in the Superfan study-notes library.
+- Refreshed both page script versions so visitors receive the update.
+
+
 ### Remove the old thumbnail during homepage loading
 
 - The homepage hero waits for video selection before displaying its preview. It checks the monthly library for a newer dated video and uses the library if the channel snapshot fails.

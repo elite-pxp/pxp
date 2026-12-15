@@ -533,6 +533,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Public resources are a community directory. Direct document previews belong only in the passcode-protected Superfan vault.
   const studyNotes = [
+    ['December','December 15, 2026','REMEMBER Week 3: There is power in the name of Jesus!','https://drive.google.com/file/d/1jatYElptEcUn4owOZoW5b1-wgNy54j-D/view?usp=sharing'],
     ['December','December 8, 2026','December 8 Study Notes','https://drive.google.com/file/d/1YrFyL8cSmlXCjeJ52ATe7yG9RnXQcJsr/view?usp=sharing'],
     ['December','December 1, 2026','December 1 Study Notes','https://drive.google.com/file/d/1yp9pFd_URqqLS9lOowHfLgrOhixFdLk_/view?usp=sharing'],
     ['October','October 27, 2026','GOD IS RESPONDING! ARE YOU READY?','https://drive.google.com/file/d/18MDHvVQPdMakc5f_Cs0xIfpdxQTLUtMI/view?usp=sharing'],
