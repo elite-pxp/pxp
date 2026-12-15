@@ -627,7 +627,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (collectionTitle) collectionTitle.textContent = `${activeLibraryMonth} Study Notes`;
     libraryGrid.innerHTML = filtered.map(note => {
       const index = studyNotes.indexOf(note);
-      const noteUrl = note[3] && note[3] !== '#' ? note[3] : communityStudyNotesUrl;
+      const noteUrl = note[1] === 'December 15, 2026' && note[3] && note[3] !== '#' ? note[3] : communityStudyNotesUrl;
       const linkLabel = noteUrl === communityStudyNotesUrl ? 'Open in community' : 'Open study notes';
       return `<a class="library-card" href="${noteUrl}" target="_blank" rel="noopener noreferrer" data-note-index="${index}"><span class="library-card-cover"><small>Powered X Prayer</small><strong>${note[0]}</strong><em>Study Notes</em></span><span class="library-card-body"><h4>${note[2]}</h4><small>${note[1]}</small><span>${linkLabel}</span></span></a>`;
     }).join('');
