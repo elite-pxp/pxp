@@ -5,6 +5,7 @@
 ### Connect December 15 study notes
 
 - Linked the REMEMBER Week 3 document on the homepage and in the Superfan study-notes library.
+- The homepage Preview Study Notes button now opens the supplied document directly.
 - Refreshed both page script versions so visitors receive the update.
 
 

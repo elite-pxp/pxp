@@ -611,12 +611,13 @@ document.addEventListener('DOMContentLoaded', () => {
     libraryModal.querySelector('.flipbook-date').textContent = note[1];
     const openLink = libraryModal.querySelector('.flipbook-open');
     openLink.hidden = false;
-    openLink.href = communityStudyNotesUrl;
-    openLink.textContent = 'Open in community';
+    const noteUrl = note[3] && note[3] !== '#' ? note[3] : communityStudyNotesUrl;
+    openLink.href = noteUrl;
+    openLink.textContent = noteUrl === communityStudyNotesUrl ? 'Open in community' : 'Open Study Notes';
     openLink.classList.remove('is-disabled');
     openLink.removeAttribute('aria-disabled');
     libraryGrid.querySelectorAll('.library-card').forEach(card => card.classList.toggle('active',Number(card.dataset.noteIndex) === studyNotes.indexOf(note)));
-    window.dispatchEvent(new CustomEvent('pxp:study-note-selected',{detail:{month:note[0],date:note[1],title:note[2],source:communityStudyNotesUrl}}));
+    window.dispatchEvent(new CustomEvent('pxp:study-note-selected',{detail:{month:note[0],date:note[1],title:note[2],source:noteUrl}}));
   };
 
   const renderStudyNotes = () => {
@@ -626,7 +627,9 @@ document.addEventListener('DOMContentLoaded', () => {
     if (collectionTitle) collectionTitle.textContent = `${activeLibraryMonth} Study Notes`;
     libraryGrid.innerHTML = filtered.map(note => {
       const index = studyNotes.indexOf(note);
-      return `<a class="library-card" href="${communityStudyNotesUrl}" target="_blank" rel="noopener noreferrer" data-note-index="${index}"><span class="library-card-cover"><small>Powered X Prayer</small><strong>${note[0]}</strong><em>Study Notes</em></span><span class="library-card-body"><h4>${note[2]}</h4><small>${note[1]}</small><span>Open in community</span></span></a>`;
+      const noteUrl = note[3] && note[3] !== '#' ? note[3] : communityStudyNotesUrl;
+      const linkLabel = noteUrl === communityStudyNotesUrl ? 'Open in community' : 'Open study notes';
+      return `<a class="library-card" href="${noteUrl}" target="_blank" rel="noopener noreferrer" data-note-index="${index}"><span class="library-card-cover"><small>Powered X Prayer</small><strong>${note[0]}</strong><em>Study Notes</em></span><span class="library-card-body"><h4>${note[2]}</h4><small>${note[1]}</small><span>${linkLabel}</span></span></a>`;
     }).join('');
     clearStudyNoteSelection(filtered.length ? 'Choose a study note below to preview it.' : `No study notes are available for ${activeLibraryMonth} yet.`);
   };
