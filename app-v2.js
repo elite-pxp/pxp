@@ -611,7 +611,7 @@ document.addEventListener('DOMContentLoaded', () => {
     libraryModal.querySelector('.flipbook-date').textContent = note[1];
     const openLink = libraryModal.querySelector('.flipbook-open');
     openLink.hidden = false;
-    const noteUrl = note[3] && note[3] !== '#' ? note[3] : communityStudyNotesUrl;
+    const noteUrl = note[1] === 'December 15, 2026' && note[3] && note[3] !== '#' ? note[3] : communityStudyNotesUrl;
     openLink.href = noteUrl;
     openLink.textContent = noteUrl === communityStudyNotesUrl ? 'Open in community' : 'Open Study Notes';
     openLink.classList.remove('is-disabled');
