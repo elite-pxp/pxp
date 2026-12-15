@@ -89,7 +89,8 @@ document.addEventListener('DOMContentLoaded', () => {
       ['https://assets.cdn.filesafe.space/CS4NGSgWYVqwkUR4I0Zh/media/6ae9e26ffb31f444f2fd4a24.mp4','God is teaching us to trust Him while being still.','November 3, 2026','Watch the November 3 live session and grow in trust as you wait on God.'] ]},
     december: { name:'December', series:'REMEMBER', theme:'What God Started, He Will Finish.', sessions:[], videos:[
       ['ZSaqLvLay5U',"We're Back! | REMEMBER Week 1: Remember the Lord, and Fight",'December 1, 2026','Watch the opening REMEMBER session and remember what God started.'],
-      ['Evi9TYyYZp8','Teaching Tuesday | REMEMBER Week 2 | What God Started, He Will Finish','December 8, 2026','Watch the December 8 REMEMBER session and continue the series.'] ]},
+      ['Evi9TYyYZp8','Teaching Tuesday | REMEMBER Week 2 | What God Started, He Will Finish','December 8, 2026','Watch the December 8 REMEMBER session and continue the series.'],
+      ['Y3FHMXXskaE','REMEMBER Week 3 | There is power in the name of Jesus!','December 15, 2026','Watch the third session in the December REMEMBER series.'] ]},
     august: { name:'August', series:'REFLECT', theme:'See Clearly. Live Intentionally.', videos:[
       ['fDxOYQK8YJg','The Mirror, Seeing Yourself the Way God Sees You','August 4, 2026',"Look into the mirror of God\u2019s Word and allow the Holy Spirit to transform your heart."],
       ['cs00kGDEXew','REFLECT Week 2: REVEAL — Who Am I Really?','August 11, 2026',"Replace earthly labels with Heaven's language and receive your identity in Christ."],
@@ -137,6 +138,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const note = studyNotes[noteIndex];
         const noteAction = note
           ? `<button class="series-study-notes" type="button" data-note-index="${noteIndex}">Preview Study Notes</button>`
+          : id === 'Y3FHMXXskaE' ? '<button class="series-study-notes" type="button" disabled>Study Notes Coming Soon</button>'
           : '<span class="series-study-notes-unavailable">Study notes unavailable</span>';
         const media = id.endsWith('.mp4') ? `<video controls playsinline preload="metadata" src="${id}"></video>` : `<iframe src="https://www.youtube.com/embed/${id}" title="${title.replace(/"/g,'&quot;')}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
         return `<article class="series-live-card">${media}<div><h3>${title}</h3><p class="series-live-date">${date}</p><p>${description}</p>${noteAction}</div></article>`;
