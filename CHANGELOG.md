@@ -2,6 +2,12 @@
 
 ## 2026-12-15
 
+### Automatically slide through the shop products
+
+- Product cards now advance automatically without changing their image or card dimensions. Visitors can pause or resume, and sliding pauses during interaction, when the tab is hidden, or when reduced motion is preferred.
+- Files: `page-3.js`, `shop/index.html`, `page-3.html`, `CHANGELOG.md`.
+
+
 ### Connect December 15 study notes
 
 - Linked the REMEMBER Week 3 document on the homepage and in the Superfan study-notes library.

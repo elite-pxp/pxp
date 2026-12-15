@@ -51,6 +51,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const tabs = [...document.querySelectorAll('[data-category]')];
   const previous = document.querySelector('[data-carousel-prev]');
   const next = document.querySelector('[data-carousel-next]');
+  const autoToggle = document.querySelector('[data-carousel-toggle]');
   const searchToggle = document.querySelector('.search-toggle');
   const searchForm = document.querySelector('.shop-search');
   const searchInput = document.querySelector('#product-search');
@@ -58,6 +59,37 @@ document.addEventListener('DOMContentLoaded', () => {
   const searchSuggestions = document.querySelector('.search-suggestions');
   let active = 'hoodies';
   let searchTerm = '';
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let autoPaused = reducedMotion.matches;
+  let interactionPaused = false;
+  let autoDirection = 1;
+  let autoSlideTimer;
+
+  const stopAutoSlide = () => window.clearTimeout(autoSlideTimer);
+  const syncAutoToggle = () => {
+    if (!autoToggle) return;
+    autoToggle.textContent = autoPaused ? '▶' : 'Ⅱ';
+    autoToggle.setAttribute('aria-label', autoPaused ? 'Resume automatic product slides' : 'Pause automatic product slides');
+    autoToggle.setAttribute('aria-pressed', String(autoPaused));
+  };
+  const scheduleAutoSlide = () => {
+    stopAutoSlide();
+    if (autoPaused || interactionPaused || document.hidden || !track || track.scrollWidth <= track.clientWidth + 2 ||
+        !track.querySelector('.shop-product-card')) return;
+    autoSlideTimer = window.setTimeout(() => {
+      const card = track.querySelector('.shop-product-card');
+      if (!card) return;
+      const style = getComputedStyle(track);
+      const gap = parseFloat(style.columnGap || style.gap) || 12;
+      const step = card.getBoundingClientRect().width + gap;
+      const atStart = track.scrollLeft <= 2;
+      const atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+      if (atEnd) autoDirection = -1;
+      else if (atStart) autoDirection = 1;
+      track.scrollBy({left: step * autoDirection, behavior: 'smooth'});
+      scheduleAutoSlide();
+    }, 3200);
+  };
 
   const searchMatches = () => {
     const normalizedTerm = searchTerm.trim().toLowerCase();
@@ -108,6 +140,8 @@ document.addEventListener('DOMContentLoaded', () => {
     title.textContent = searchTerm.trim() ? `Search results for “${searchTerm.trim()}”` : labels[active];
     tabs.forEach(tab => { const selected = !searchTerm.trim() && tab.dataset.category === active; tab.classList.toggle('selected', selected); tab.setAttribute('aria-selected', String(selected)); });
     track.scrollTo({ left: 0, behavior: 'auto' });
+    autoDirection = 1;
+    scheduleAutoSlide();
   };
   tabs.forEach(tab => tab.addEventListener('click', () => {
     active = tab.dataset.category;
@@ -115,8 +149,21 @@ document.addEventListener('DOMContentLoaded', () => {
     if (searchInput) searchInput.value = '';
     render();
   }));
-  previous.addEventListener('click', () => track.scrollBy({ left: -Math.max(260, track.clientWidth * .82), behavior: 'smooth' }));
-  next.addEventListener('click', () => track.scrollBy({ left: Math.max(260, track.clientWidth * .82), behavior: 'smooth' }));
+  previous.addEventListener('click', () => { autoDirection = -1; track.scrollBy({ left: -Math.max(260, track.clientWidth * .82), behavior: 'smooth' }); scheduleAutoSlide(); });
+  next.addEventListener('click', () => { autoDirection = 1; track.scrollBy({ left: Math.max(260, track.clientWidth * .82), behavior: 'smooth' }); scheduleAutoSlide(); });
+  autoToggle?.addEventListener('click', () => { autoPaused = !autoPaused; syncAutoToggle(); scheduleAutoSlide(); });
+  const pauseForInteraction = () => { interactionPaused = true; stopAutoSlide(); };
+  const resumeAfterInteraction = () => { interactionPaused = false; scheduleAutoSlide(); };
+  track.addEventListener('pointerenter', pauseForInteraction);
+  track.addEventListener('pointerleave', resumeAfterInteraction);
+  track.addEventListener('focusin', pauseForInteraction);
+  track.addEventListener('focusout', event => { if (!track.contains(event.relatedTarget)) resumeAfterInteraction(); });
+  document.addEventListener('visibilitychange', scheduleAutoSlide);
+  reducedMotion.addEventListener?.('change', event => {
+    if (event.matches) { autoPaused = true; syncAutoToggle(); }
+    scheduleAutoSlide();
+  });
+  syncAutoToggle();
   if (searchToggle && searchForm && searchInput && searchClear && searchSuggestions) {
     searchToggle.addEventListener('click', () => {
       const isOpen = !searchForm.hidden;
