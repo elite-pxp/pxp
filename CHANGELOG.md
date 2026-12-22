@@ -1,5 +1,14 @@
 # PXP Website Change Log
 
+## 2026-12-22
+
+### Open the December Week 4 session card
+
+- Added the December 22 REMEMBER Week 4 YouTube session and linked its supplied study notes in the homepage series and Superfan archive.
+- Visitor-facing locations: Home page → 365 Days of Transformation → December REMEMBER; Superfan Access → Study Notes → December.
+- Files: `app-v2.js`, `index.html`, `study-note/study-notes.js`, `study-note/index.html`, `CHANGELOG.md`.
+- Validation: JavaScript syntax and diff checks passed. Deployment pending.
+
 ## 2026-12-15
 
 ### Automatically slide through the shop products
