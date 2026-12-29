@@ -91,7 +91,8 @@ document.addEventListener('DOMContentLoaded', () => {
       ['ZSaqLvLay5U',"We're Back! | REMEMBER Week 1: Remember the Lord, and Fight",'December 1, 2026','Watch the opening REMEMBER session and remember what God started.'],
       ['Evi9TYyYZp8','Teaching Tuesday | REMEMBER Week 2 | What God Started, He Will Finish','December 8, 2026','Watch the December 8 REMEMBER session and continue the series.'],
       ['Y3FHMXXskaE','REMEMBER Week 3 | There is power in the name of Jesus!','December 15, 2026','Watch the third session in the December REMEMBER series.'],
-      ['_wf-QFPSa0k','REMEMBER Week 4','December 22, 2026','Watch the fourth session in the December REMEMBER series.'] ]},
+      ['_wf-QFPSa0k','REMEMBER Week 4','December 22, 2026','Watch the fourth session in the December REMEMBER series.'],
+      ['y_AMpQWYqT4','REMEMBER Week 5 | Entering His Rest — Day 2: RECEIVE','December 29, 2026','Crossing Over: Consecrate Before You Cross. Watch Day 2 of the three-day corporate fast.'] ]},
     august: { name:'August', series:'REFLECT', theme:'See Clearly. Live Intentionally.', videos:[
       ['fDxOYQK8YJg','The Mirror, Seeing Yourself the Way God Sees You','August 4, 2026',"Look into the mirror of God\u2019s Word and allow the Holy Spirit to transform your heart."],
       ['cs00kGDEXew','REFLECT Week 2: REVEAL — Who Am I Really?','August 11, 2026',"Replace earthly labels with Heaven's language and receive your identity in Christ."],
@@ -674,8 +675,9 @@ document.addEventListener('DOMContentLoaded', () => {
     else if (shopLaunchModal && !shopLaunchModal.hidden) closeShopLaunchModal();
   });
 
-  // Public resources are a community directory. Direct document previews belong only in the passcode-protected Superfan vault.
+  // Public resources are a community directory. Direct document previews belong in the Superfan vault; explicitly supplied public note links may be opened directly.
   const studyNotes = [
+    ['December','December 29, 2026','REMEMBER Week 5: Crossing Over — Consecrate Before You Cross','https://drive.google.com/file/d/1dfb_tSrxehFNnhFnCKQll7CDwqcJ5EnJ/view?usp=sharing'],
     ['December','December 22, 2026','REMEMBER Week 4 Study Notes','https://drive.google.com/file/d/1iOtsfwWfsXVa77l4T5KjLykP0WPeTSKn/view?usp=sharing'],
     ['December','December 15, 2026','REMEMBER Week 3: There is power in the name of Jesus!','https://drive.google.com/file/d/1jatYElptEcUn4owOZoW5b1-wgNy54j-D/view?usp=sharing'],
     ['December','December 8, 2026','December 8 Study Notes','https://drive.google.com/file/d/1YrFyL8cSmlXCjeJ52ATe7yG9RnXQcJsr/view?usp=sharing'],
@@ -755,7 +757,7 @@ document.addEventListener('DOMContentLoaded', () => {
     libraryModal.querySelector('.flipbook-date').textContent = note[1];
     const openLink = libraryModal.querySelector('.flipbook-open');
     openLink.hidden = false;
-    const noteUrl = note[1] === 'December 15, 2026' && note[3] && note[3] !== '#' ? note[3] : communityStudyNotesUrl;
+    const noteUrl = ['December 15, 2026','December 29, 2026'].includes(note[1]) && note[3] && note[3] !== '#' ? note[3] : communityStudyNotesUrl;
     openLink.href = noteUrl;
     openLink.textContent = noteUrl === communityStudyNotesUrl ? 'Open in community' : 'Open Study Notes';
     openLink.classList.remove('is-disabled');
@@ -771,7 +773,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (collectionTitle) collectionTitle.textContent = `${activeLibraryMonth} Study Notes`;
     libraryGrid.innerHTML = filtered.map(note => {
       const index = studyNotes.indexOf(note);
-      const noteUrl = note[1] === 'December 15, 2026' && note[3] && note[3] !== '#' ? note[3] : communityStudyNotesUrl;
+      const noteUrl = ['December 15, 2026','December 29, 2026'].includes(note[1]) && note[3] && note[3] !== '#' ? note[3] : communityStudyNotesUrl;
       const linkLabel = noteUrl === communityStudyNotesUrl ? 'Open in community' : 'Open study notes';
       return `<a class="library-card" href="${noteUrl}" target="_blank" rel="noopener noreferrer" data-note-index="${index}"><span class="library-card-cover"><small>Powered X Prayer</small><strong>${note[0]}</strong><em>Study Notes</em></span><span class="library-card-body"><h4>${note[2]}</h4><small>${note[1]}</small><span>${linkLabel}</span></span></a>`;
     }).join('');

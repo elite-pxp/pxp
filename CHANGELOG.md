@@ -1,5 +1,14 @@
 # PXP Website Change Log
 
+## 2026-12-30
+
+### Open the December Week 5 session card
+
+- Added one December 29 REMEMBER Week 5 card with the Entering His Rest Day 2: RECEIVE YouTube replay and the supplied Crossing Over study-note PDF. The new public note action opens the provided Drive link; the Superfan archive includes the same video and embedded note preview. Weeks 1–4 and the event calendar are unchanged.
+- Visitor-facing locations: Home page → 365 Days of Transformation → December REMEMBER; Superfan Access → Study Notes → December.
+- Files: `app-v2.js`, `index.html`, `study-note/study-notes.js`, `study-note/index.html`, `CHANGELOG.md`.
+- Validation: JavaScript syntax, scoped diff, video/date/note pairing and cache-busting checks passed. GitHub Pages deployment pending.
+
 ## 2026-12-29
 
 ### Extend the events calendar through December 2027
