@@ -1027,16 +1027,12 @@ html{scroll-behavior:smooth}
 @media(max-width:480px){.hero-carousel-footer{gap:4px;padding-left:8px}.hero-video-panel .hero-feature-caption{font-size:9px;letter-spacing:.04em}}
 
 /* Calendar event rotation and day-specific corporate fast videos. */
-.events-pathway .event-preview{display:flex;flex-direction:column;justify-content:center;gap:3px;min-height:38px;width:100%;margin:0 0 4px;line-height:1.2}
-.events-pathway .event-preview strong{font-size:14px;line-height:1.15}
+.events-pathway .event-preview{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:38px;width:100%;margin:0 0 4px;padding:0;border:0;background:transparent;color:inherit;cursor:pointer;font:inherit;line-height:1.2;text-align:center}.events-pathway .event-preview:focus-visible{outline:2px solid #f4c56b;outline-offset:3px;border-radius:3px}
+.events-pathway .event-preview strong{color:#fff2cc;font-size:14px;line-height:1.15}
 .events-pathway .event-preview span{font-size:11px;color:#fff7e9}
 .events-pathway .event-status{margin-bottom:6px}
 .events-pathway[data-event-state="today"] .event-status{color:#b8e2a1}
 .events-pathway[data-event-state="today"] .event-status-dot{background:#b8e2a1;box-shadow:0 0 0 3px rgba(184,226,161,.16)}
-.event-preview-controls{display:flex;align-items:center;gap:5px;margin:0 0 6px}
-.event-preview-controls[hidden]{display:none}
-.event-preview-controls button{display:grid;place-items:center;width:29px;height:26px;padding:0;border:1px solid rgba(207,157,59,.65);border-radius:5px;background:transparent;color:#fff2cc;font:600 15px/1 var(--sans);cursor:pointer}
-.event-preview-controls button:hover,.event-preview-controls button:focus-visible{background:#f0dcae;color:#063d2d;outline:2px solid #f4c56b;outline-offset:1px}
 .events-month-table .fast-day{padding:0!important;background:#e9f2ec}
 .calendar-day-video{display:block;width:100%;min-height:44px;padding:6px;border:0;background:transparent;text-align:left;cursor:pointer;font:inherit;color:#174432}
 .calendar-day-video:hover,.calendar-day-video:focus-visible{background:#d8eadf;outline:2px solid #0b5943;outline-offset:-2px}

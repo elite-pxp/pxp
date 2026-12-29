@@ -2,6 +2,15 @@
 
 ## 2026-12-29
 
+### Simplify the rotating Events card
+
+- Removed the previous, pause and next controls. The event text still rotates automatically, and clicking the preview or View Calendar opens the full calendar. Rotation pauses on hover or keyboard focus and respects reduced motion.
+- Visitor-facing location: Home page → Events card. Existing dates and fast-day video popups are unchanged.
+- Files: `index.html`, `app-v2.js`, `page-2.css`, `CHANGELOG.md`.
+- Validation: JavaScript syntax, automatic rotation and calendar entry points, preserved video links, and scoped diff checks passed. GitHub Pages deployment pending.
+
+## 2026-12-29
+
 ### Rotate event previews and add the three-day fast to the calendar
 
 - The Events card rotates through the dated calendar entries one at a time, starting with the current or next Atlanta-date event. Previous, next and pause controls are included, and reduced-motion visitors start paused.

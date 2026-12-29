@@ -458,13 +458,11 @@ document.addEventListener('DOMContentLoaded', () => {
     wealthReelDialog.querySelector('.wealth-reel-card')?.classList.remove('has-video');
   });
 
-  // Calendar event preview: exactly one event at a time, with accessible controls.
+  // Calendar event preview: exactly one event at a time, with no visible rotation controls.
   const eventsCard = document.querySelector('.events-pathway');
   const eventStatus = eventsCard?.querySelector('[data-event-status]');
   const eventTitle = eventsCard?.querySelector('[data-event-preview-title]');
   const eventCopy = eventsCard?.querySelector('[data-event-preview-copy]');
-  const eventControls = eventsCard?.querySelector('.event-preview-controls');
-  const eventPause = eventsCard?.querySelector('[data-event-pause]');
   const eventFlyerTrigger = document.querySelector('[data-event-open]');
   const eventCalendarDialog = document.querySelector('#events-calendar-modal');
   const eventEnd = Date.parse(eventsCard?.dataset.eventEnd || ''); // Existing featured flyer expiration.
@@ -495,24 +493,14 @@ document.addEventListener('DOMContentLoaded', () => {
       if (previews.length < 2 || previewPaused || previewHovered || previewFocused || document.hidden || eventCalendarDialog?.open) return;
       previewTimer = window.setTimeout(() => { if (!eventCalendarDialog?.open) { previewIndex = (previewIndex + 1) % previews.length; renderPreview(); } schedulePreview(); }, 5000);
     };
-    const updatePauseControl = () => {
-      if (!eventPause) return;
-      eventPause.textContent = previewPaused ? '▶' : 'Ⅱ';
-      eventPause.setAttribute('aria-label', previewPaused ? 'Resume event rotation' : 'Pause event rotation');
-    };
-    const movePreview = direction => { previewIndex = (previewIndex + direction + previews.length) % previews.length; renderPreview(); schedulePreview(); };
-    eventsCard.querySelector('[data-event-previous]')?.addEventListener('click', () => movePreview(-1));
-    eventsCard.querySelector('[data-event-next]')?.addEventListener('click', () => movePreview(1));
-    eventPause?.addEventListener('click', () => { previewPaused = !previewPaused; updatePauseControl(); schedulePreview(); });
     eventsCard.addEventListener('pointerenter', () => { previewHovered = true; schedulePreview(); });
     eventsCard.addEventListener('pointerleave', () => { previewHovered = false; schedulePreview(); });
     eventsCard.addEventListener('focusin', () => { previewFocused = true; schedulePreview(); });
     eventsCard.addEventListener('focusout', event => { previewFocused = eventsCard.contains(event.relatedTarget); schedulePreview(); });
     document.addEventListener('visibilitychange', schedulePreview);
-    eventMotion.addEventListener('change', event => { previewPaused = event.matches; updatePauseControl(); schedulePreview(); });
+    eventMotion.addEventListener('change', event => { previewPaused = event.matches; schedulePreview(); });
     eventCalendarDialog?.addEventListener('close', schedulePreview);
-    if (eventControls) eventControls.hidden = previews.length < 2;
-    renderPreview(); updatePauseControl(); schedulePreview();
+    renderPreview(); schedulePreview();
   }
   const eventFlyerDialog = document.querySelector('#events-modal');
   const eventFlyer = eventFlyerDialog?.querySelector('img[data-src]');
@@ -524,6 +512,7 @@ document.addEventListener('DOMContentLoaded', () => {
     eventFlyerDialog.showModal();
   };
   eventFlyerTrigger?.addEventListener('click', openCalendar);
+  eventsCard?.querySelector('[data-event-preview-open]')?.addEventListener('click', openCalendar);
   document.querySelector('[data-hero-event-open]')?.addEventListener('click', event => {
     event.preventDefault();
     eventsCard?.scrollIntoView({behavior: 'instant', block: 'center'});
