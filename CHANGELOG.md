@@ -2,6 +2,15 @@
 
 ## 2026-12-29
 
+### Align the journal signup popup’s accessible title
+
+- Updated the homepage popup heading and embedded form metadata to match the new Entering His Rest Journal banner.
+- Visitor-facing location: Home page → automatic journal signup popup (accessible title).
+- Files: `index.html`, `CHANGELOG.md`.
+- Validation: confirmed updated form loaded on the live homepage; title and form-link consistency and scoped diff checks passed. GitHub Pages deployment pending.
+
+## 2026-12-29
+
 ### Replace the Restore Series Journal signup popup form
 
 - Updated the homepage signup popup to the supplied form and synchronized its inline iframe and form identifiers. The popup timing, design, and close controls are unchanged.
