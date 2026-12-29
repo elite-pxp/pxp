@@ -2,6 +2,16 @@
 
 ## 2026-12-29
 
+### Rotate event previews and add the three-day fast to the calendar
+
+- The Events card rotates through the dated calendar entries one at a time, starting with the current or next Atlanta-date event. Previous, next and pause controls are included, and reduced-motion visitors start paused.
+- Added December 28–30, 2026, for Entering His Rest (REST, RECEIVE, RESPOND). Each marked date and corresponding event-list row opens the matching YouTube player in a second dialog, with a return-to-calendar action and a direct YouTube link. Existing conference, university and holiday entries remain intact.
+- Visitor-facing location: Home page → Events card → View Calendar → December 28, 29, or 30.
+- Files: `index.html`, `app-v2.js`, `page-2.css`, `CHANGELOG.md`.
+- Validation: JavaScript syntax, scoped diff, date-aware rotation, reduced-motion and pause controls, all six fast video triggers, matching video IDs and playback cleanup checks passed. GitHub Pages deployment pending.
+
+## 2026-12-29
+
 ### Align the journal signup popup’s accessible title
 
 - Updated the homepage popup heading and embedded form metadata to match the new Entering His Rest Journal banner.

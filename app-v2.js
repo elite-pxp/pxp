@@ -458,51 +458,107 @@ document.addEventListener('DOMContentLoaded', () => {
     wealthReelDialog.querySelector('.wealth-reel-card')?.classList.remove('has-video');
   });
 
+  // Calendar event preview: exactly one event at a time, with accessible controls.
   const eventsCard = document.querySelector('.events-pathway');
   const eventStatus = eventsCard?.querySelector('[data-event-status]');
-  const eventDetails = eventsCard?.querySelector('[data-event-details]');
+  const eventTitle = eventsCard?.querySelector('[data-event-preview-title]');
+  const eventCopy = eventsCard?.querySelector('[data-event-preview-copy]');
+  const eventControls = eventsCard?.querySelector('.event-preview-controls');
+  const eventPause = eventsCard?.querySelector('[data-event-pause]');
   const eventFlyerTrigger = document.querySelector('[data-event-open]');
   const eventCalendarDialog = document.querySelector('#events-calendar-modal');
-  const eventStart = Date.parse(eventsCard?.dataset.eventStart || '');
-  const eventEnd = Date.parse(eventsCard?.dataset.eventEnd || '');
-  if (eventsCard && eventStatus && Number.isFinite(eventStart) && Number.isFinite(eventEnd)) {
-    const now = Date.now();
-    if (now < eventStart) {
-      const daysUntil = Math.ceil((eventStart - now) / 86_400_000);
-      eventsCard.dataset.eventState = 'upcoming';
-      eventStatus.textContent = `${daysUntil} ${daysUntil === 1 ? 'day' : 'days'} away · Dec 11`;
-    } else if (now <= eventEnd) {
-      eventsCard.dataset.eventState = 'live';
-      eventStatus.textContent = 'Happening now · Dec 11';
-    } else {
-      eventsCard.dataset.eventState = 'ended';
-      eventStatus.hidden = true;
-      if (eventDetails) eventDetails.hidden = true;
-      if (eventFlyerTrigger) {
-        eventFlyerTrigger.textContent = 'View Calendar';
-        eventFlyerTrigger.setAttribute('aria-controls', 'events-calendar-modal');
-      }
-    }
+  const eventEnd = Date.parse(eventsCard?.dataset.eventEnd || ''); // Existing featured flyer expiration.
+  const previews = [...(eventCalendarDialog?.querySelectorAll('[data-preview-start]') || [])].map(item => item.dataset);
+  const eventMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const atlantaDate = () => {
+    const parts = new Intl.DateTimeFormat('en-US', { timeZone:'America/New_York', year:'numeric', month:'2-digit', day:'2-digit' }).formatToParts(new Date());
+    return ['year','month','day'].map(type => parts.find(part => part.type === type).value).join('-');
+  };
+  if (eventsCard && previews.length && eventStatus && eventTitle && eventCopy) {
+    let previewIndex = previews.findIndex(event => event.previewEnd >= atlantaDate());
+    if (previewIndex < 0) previewIndex = previews.length - 1;
+    let previewTimer;
+    let previewPaused = eventMotion.matches;
+    let previewHovered = false;
+    let previewFocused = false;
+    const renderPreview = () => {
+      const event = previews[previewIndex];
+      const today = atlantaDate();
+      const state = today < event.previewStart ? 'upcoming' : today > event.previewEnd ? 'ended' : 'today';
+      eventsCard.dataset.eventState = state;
+      eventStatus.textContent = `${state === 'today' ? 'Today' : state === 'upcoming' ? 'Upcoming' : 'Past'} · ${event.previewDate}`;
+      eventTitle.textContent = event.previewTitle;
+      eventCopy.textContent = event.previewCopy;
+    };
+    const schedulePreview = () => {
+      window.clearTimeout(previewTimer);
+      if (previews.length < 2 || previewPaused || previewHovered || previewFocused || document.hidden || eventCalendarDialog?.open) return;
+      previewTimer = window.setTimeout(() => { if (!eventCalendarDialog?.open) { previewIndex = (previewIndex + 1) % previews.length; renderPreview(); } schedulePreview(); }, 5000);
+    };
+    const updatePauseControl = () => {
+      if (!eventPause) return;
+      eventPause.textContent = previewPaused ? '▶' : 'Ⅱ';
+      eventPause.setAttribute('aria-label', previewPaused ? 'Resume event rotation' : 'Pause event rotation');
+    };
+    const movePreview = direction => { previewIndex = (previewIndex + direction + previews.length) % previews.length; renderPreview(); schedulePreview(); };
+    eventsCard.querySelector('[data-event-previous]')?.addEventListener('click', () => movePreview(-1));
+    eventsCard.querySelector('[data-event-next]')?.addEventListener('click', () => movePreview(1));
+    eventPause?.addEventListener('click', () => { previewPaused = !previewPaused; updatePauseControl(); schedulePreview(); });
+    eventsCard.addEventListener('pointerenter', () => { previewHovered = true; schedulePreview(); });
+    eventsCard.addEventListener('pointerleave', () => { previewHovered = false; schedulePreview(); });
+    eventsCard.addEventListener('focusin', () => { previewFocused = true; schedulePreview(); });
+    eventsCard.addEventListener('focusout', event => { previewFocused = eventsCard.contains(event.relatedTarget); schedulePreview(); });
+    document.addEventListener('visibilitychange', schedulePreview);
+    eventMotion.addEventListener('change', event => { previewPaused = event.matches; updatePauseControl(); schedulePreview(); });
+    eventCalendarDialog?.addEventListener('close', schedulePreview);
+    if (eventControls) eventControls.hidden = previews.length < 2;
+    renderPreview(); updatePauseControl(); schedulePreview();
   }
   const eventFlyerDialog = document.querySelector('#events-modal');
   const eventFlyer = eventFlyerDialog?.querySelector('img[data-src]');
+  const openCalendar = () => { if (eventCalendarDialog && !eventCalendarDialog.open) eventCalendarDialog.showModal(); };
   const openEventFlyer = () => {
-    if (eventsCard?.dataset.eventState === 'ended') {
-      eventCalendarDialog?.showModal();
-      return;
-    }
-    if (!eventFlyerDialog) return;
+    if (Number.isFinite(eventEnd) && Date.now() > eventEnd) { openCalendar(); return; }
+    if (!eventFlyerDialog || eventFlyerDialog.open) return;
     if (eventFlyer && !eventFlyer.hasAttribute('src')) eventFlyer.src = eventFlyer.dataset.src;
     eventFlyerDialog.showModal();
   };
-  eventFlyerTrigger?.addEventListener('click', openEventFlyer);
+  eventFlyerTrigger?.addEventListener('click', openCalendar);
   document.querySelector('[data-hero-event-open]')?.addEventListener('click', event => {
     event.preventDefault();
     eventsCard?.scrollIntoView({behavior: 'instant', block: 'center'});
     eventFlyerTrigger?.focus();
     openEventFlyer();
   });
-  document.querySelector('[data-event-calendar-open]')?.addEventListener('click', () => eventCalendarDialog?.showModal());
+  document.querySelector('[data-event-calendar-open]')?.addEventListener('click', openCalendar);
+
+  // Keep the calendar underneath the day-specific video dialog; closing stops playback.
+  const calendarVideoDialog = document.querySelector('#calendar-video-modal');
+  const calendarVideo = calendarVideoDialog?.querySelector('iframe');
+  const calendarYoutube = calendarVideoDialog?.querySelector('[data-calendar-youtube]');
+  let calendarVideoOpener = null;
+  if (eventCalendarDialog && calendarVideoDialog && calendarVideo && calendarYoutube) {
+    const fastVideos = new Map([...eventCalendarDialog.querySelectorAll('.calendar-day-video')].map(button => [button.dataset.fastDay, button.dataset]));
+    eventCalendarDialog.querySelectorAll('[data-fast-day]').forEach(button => {
+      button.addEventListener('click', () => {
+        const video = fastVideos.get(button.dataset.fastDay);
+        if (!video || !/^[A-Za-z0-9_-]{11}$/.test(video.youtubeId) || calendarVideoDialog.open) return;
+        calendarVideoOpener = button;
+        calendarVideoDialog.querySelector('#calendar-video-title').textContent = video.videoTitle;
+        calendarVideoDialog.querySelector('#calendar-video-date').textContent = video.videoDate;
+        calendarVideo.title = `${video.videoTitle} | Entering His Rest`;
+        calendarVideo.src = `https://www.youtube.com/embed/${video.youtubeId}?rel=0`;
+        calendarYoutube.href = `https://www.youtube.com/watch?v=${video.youtubeId}`;
+        calendarVideoDialog.showModal();
+      });
+    });
+    calendarVideoDialog.addEventListener('close', () => {
+      calendarVideo.removeAttribute('src');
+      calendarYoutube.removeAttribute('href');
+      calendarVideoOpener?.focus();
+      calendarVideoOpener = null;
+    });
+  }
 
   document.querySelectorAll('[data-shop-modal-close]').forEach(control => control.addEventListener('click', closeShopModal));
   document.querySelectorAll('[data-product-modal-close]').forEach(control => control.addEventListener('click', closeProductModal));
