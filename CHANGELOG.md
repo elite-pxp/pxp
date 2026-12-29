@@ -2,6 +2,15 @@
 
 ## 2026-12-29
 
+### Replace the Restore Series Journal signup popup form
+
+- Updated the homepage signup popup to the supplied form and synchronized its inline iframe and form identifiers. The popup timing, design, and close controls are unchanged.
+- Visitor-facing location: Home page → automatic Restore Series Journal signup popup.
+- Files: `index.html`, `CHANGELOG.md`.
+- Validation: iframe URL and identifiers, unchanged surrounding markup, and scoped diff checks passed. GitHub Pages deployment pending.
+
+## 2026-12-29
+
 ### Add Christmas and New Year to the event calendar
 
 - Marked Christmas Day (December 25, 2026) and New Year’s Day (January 1, 2027) on the calendar grid and event list, with a distinct holiday marker. January 1 is explicitly labeled in the next-month cell. Existing December events remain unchanged.
