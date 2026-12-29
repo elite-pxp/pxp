@@ -1052,3 +1052,23 @@ html{scroll-behavior:smooth}
 .calendar-video-actions a,.calendar-video-actions button{display:inline-block;padding:10px 14px;border:1px solid #c99a3f;border-radius:6px;background:#fffaf0;color:#174432;font:700 12px/1.3 var(--sans);text-decoration:none;cursor:pointer}
 .calendar-video-actions a:hover,.calendar-video-actions button:hover,.calendar-video-actions a:focus-visible,.calendar-video-actions button:focus-visible{background:#e9f2ec;outline:2px solid #0b5943;outline-offset:2px}
 @media(max-width:460px){.calendar-day-video{min-height:40px;padding:4px 3px}.calendar-video-dialog{padding:16px 12px}.calendar-video-dialog .events-calendar-header{gap:8px}.calendar-video-actions{gap:8px}.calendar-video-actions a,.calendar-video-actions button{padding:9px 10px}}
+
+/* Month navigation and sourced 2027 public observances. */
+.calendar-month-nav{display:grid;grid-template-columns:38px minmax(0,1fr) 38px;gap:8px;align-items:center;margin-bottom:8px}
+.calendar-month-nav[hidden],[data-calendar-panel][hidden],.calendar-month-empty[hidden]{display:none}
+.calendar-month-nav button,.calendar-month-nav select{min-height:38px;border:1px solid #c99a3f;border-radius:6px;background:#fffaf0;color:#174432;font:600 14px/1.2 var(--sans)}
+.calendar-month-nav button{cursor:pointer;font-size:22px;padding:0}
+.calendar-month-nav button:disabled{opacity:.4;cursor:default}
+.calendar-month-nav select{width:100%;padding:8px 10px;cursor:pointer;text-align:center}
+.calendar-month-nav button:not(:disabled):hover,.calendar-month-nav button:focus-visible,.calendar-month-nav select:focus-visible{outline:2px solid #0b5943;outline-offset:2px;background:#e9f2ec}
+.calendar-timezone{margin:0 0 12px;color:#8d651f;font:600 11px/1.4 var(--sans);text-align:center}
+.events-month-table .faith-day{background:#f8f1e3}
+.events-month-table .faith-marker{background:#b48731}
+.calendar-events-list .faith-event{border-left-color:#b48731;background:#f8f1e3}
+.calendar-public-event-label{display:flex;flex-direction:column;gap:3px}
+.calendar-public-event-label strong{font-weight:700}
+.calendar-public-event-label small{color:#746141;font-size:10px;line-height:1.3}
+.calendar-month-empty{margin:8px 0;padding:12px;border:1px solid #e8dcc4;border-radius:6px;background:#f8f1e3;font:13px/1.4 var(--sans);color:#174432}
+.calendar-source-note{margin-top:14px;padding-top:10px;border-top:1px solid #e8dcc4;color:#746141;font:10px/1.5 var(--sans)}
+.calendar-source-note p{margin:2px 0}
+.calendar-source-note a{color:#174432;text-decoration:underline;text-underline-offset:2px}

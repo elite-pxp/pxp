@@ -2,6 +2,17 @@
 
 ## 2026-12-29
 
+### Extend the events calendar through December 2027
+
+- Added a month picker and previous/next calendar navigation for December 2026 through December 2027, opening to the current Atlanta month. Kept December 2026 entries and all three fast-day video popups intact.
+- Added 22 verified 2027 dates: U.S. federal and Georgia state holidays, actual and observed weekend holidays, major Christian observances, and National Day of Prayer. The homepage card now rotates nearby events rather than cycling through a full year of distant dates. No unconfirmed ministry program or closure dates were added.
+- Holiday sources: U.S. OPM federal holiday schedule, Georgia Governor’s 2027 state holiday memorandum, USCCB 2027 liturgical calendar, and National Day of Prayer Task Force 2027 announcement. Source links are visible in the 2027 calendar.
+- Visitor-facing location: Home page → Events → View Calendar → choose month.
+- Files: `index.html`, `app-v2.js`, `page-2.css`, `CHANGELOG.md`.
+- Validation: all 13 month selections, date and weekday alignment, 22 events and empty months, current-month opening, auto-rotation, preserved video links and close behavior, JavaScript syntax and scoped diff checks passed. GitHub Pages deployment pending.
+
+## 2026-12-29
+
 ### Simplify the rotating Events card
 
 - Removed the previous, pause and next controls. The event text still rotates automatically, and clicking the preview or View Calendar opens the full calendar. Rotation pauses on hover or keyboard focus and respects reduced motion.

@@ -466,12 +466,102 @@ document.addEventListener('DOMContentLoaded', () => {
   const eventFlyerTrigger = document.querySelector('[data-event-open]');
   const eventCalendarDialog = document.querySelector('#events-calendar-modal');
   const eventEnd = Date.parse(eventsCard?.dataset.eventEnd || ''); // Existing featured flyer expiration.
-  const previews = [...(eventCalendarDialog?.querySelectorAll('[data-preview-start]') || [])].map(item => item.dataset);
   const eventMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const atlantaDate = () => {
     const parts = new Intl.DateTimeFormat('en-US', { timeZone:'America/New_York', year:'numeric', month:'2-digit', day:'2-digit' }).formatToParts(new Date());
     return ['year','month','day'].map(type => parts.find(part => part.type === type).value).join('-');
   };
+  // The 2027 public calendar is a single date-based source; December 2026 remains intact.
+  const calendarPublicEvents = JSON.parse(document.querySelector('#calendar-2027-events')?.textContent || '[]');
+  const shortCalendarDate = iso => new Intl.DateTimeFormat('en-US', {month:'short', day:'numeric', timeZone:'UTC'}).format(new Date(`${iso}T12:00:00Z`));
+  const longCalendarDate = iso => new Intl.DateTimeFormat('en-US', {month:'long', day:'numeric', year:'numeric', timeZone:'UTC'}).format(new Date(`${iso}T12:00:00Z`));
+  const existingPreviews = [...(eventCalendarDialog?.querySelectorAll('[data-preview-start]') || [])].map(item => item.dataset).filter(item => item.previewStart < '2027-01-01');
+  const allPreviews = [...existingPreviews, ...calendarPublicEvents.map(event => ({ previewStart:event.date, previewEnd:event.date, previewDate:shortCalendarDate(event.date), previewTitle:event.title, previewCopy:event.kind === 'faith' ? event.note : event.title.includes('(observed)') ? 'Observed public holiday' : 'Public holiday' }))].sort((a,b) => a.previewStart.localeCompare(b.previewStart));
+  const todayForPreview = atlantaDate();
+  const horizon = new Date(`${todayForPreview}T12:00:00Z`); horizon.setUTCDate(horizon.getUTCDate()+30);
+  const nearby = allPreviews.filter(event => event.previewEnd >= `${todayForPreview.slice(0,7)}-01` && event.previewStart <= horizon.toISOString().slice(0,10));
+  const nearestFuture = allPreviews.find(event => event.previewStart >= todayForPreview);
+  const previews = nearby.length ? nearby : nearestFuture ? [nearestFuture] : allPreviews.slice(-1);
+  const calendarNav = eventCalendarDialog?.querySelector('[data-calendar-navigation]');
+  const calendarMonthSelect = eventCalendarDialog?.querySelector('#calendar-month-select');
+  const calendarPrev = eventCalendarDialog?.querySelector('[data-calendar-previous]');
+  const calendarNext = eventCalendarDialog?.querySelector('[data-calendar-next]');
+  const calendarOldPanel = eventCalendarDialog?.querySelector('[data-calendar-panel="2026-12"]');
+  const calendarNewPanel = eventCalendarDialog?.querySelector('[data-calendar-panel="2027"]');
+  const monthOptions = [...(calendarMonthSelect?.options || [])].map(option => option.value);
+  const createCalendarNode = (tag, className, text) => {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  };
+  const renderCalendarMonth = value => {
+    const index = monthOptions.indexOf(value);
+    if (index < 0 || !calendarOldPanel || !calendarNewPanel) return;
+    calendarMonthSelect.value = value;
+    calendarPrev.disabled = index === 0;
+    calendarNext.disabled = index === monthOptions.length - 1;
+    const isOldMonth = value === '2026-12';
+    calendarOldPanel.hidden = !isOldMonth;
+    calendarNewPanel.hidden = isOldMonth;
+    if (isOldMonth) return;
+    const [year,month] = value.split('-').map(Number);
+    const first = new Date(Date.UTC(year,month-1,1));
+    const monthName = new Intl.DateTimeFormat('en-US',{month:'long',year:'numeric',timeZone:'UTC'}).format(first);
+    const monthEvents = calendarPublicEvents.filter(event => event.date.startsWith(`${value}-`));
+    const weekdayOffset = first.getUTCDay();
+    const dayCount = new Date(Date.UTC(year,month,0)).getUTCDate();
+    const body = calendarNewPanel.querySelector('[data-calendar-month-days]');
+    calendarNewPanel.querySelector('[data-calendar-month-caption]').textContent = monthName;
+    calendarNewPanel.querySelector('[data-calendar-month-heading]').textContent = `${monthName} Events`;
+    body.replaceChildren();
+    const rowCount = Math.ceil((weekdayOffset+dayCount)/7);
+    for (let rowIndex=0;rowIndex<rowCount;rowIndex++) {
+      const row = createCalendarNode('tr','calendar-days');
+      for (let column=0;column<7;column++) {
+        const day = rowIndex*7+column-weekdayOffset+1;
+        const cell = createCalendarNode('td');
+        if (day < 1 || day > dayCount) { cell.className='outside-month'; cell.setAttribute('aria-hidden','true'); }
+        else {
+          const iso = `${value}-${String(day).padStart(2,'0')}`;
+          const dayEvents = monthEvents.filter(event => event.date === iso);
+          const time = createCalendarNode('time',null,String(day)); time.dateTime = iso;
+          if (dayEvents.length) {
+            const isHoliday = dayEvents.some(event => event.kind === 'holiday');
+            cell.className = `event-day ${isHoliday ? 'holiday-day' : 'faith-day'}`;
+            time.title = dayEvents.map(event => event.title).join(' · ');
+            time.setAttribute('aria-label',`${longCalendarDate(iso)}, ${time.title}`);
+          }
+          cell.appendChild(time);
+          if (dayEvents.length) {
+            const markers = createCalendarNode('span','calendar-markers'); markers.setAttribute('aria-hidden','true');
+            dayEvents.forEach(event => markers.appendChild(createCalendarNode('span',`calendar-marker ${event.kind === 'holiday' ? 'holiday-marker' : 'faith-marker'}`)));
+            cell.appendChild(markers);
+          }
+        }
+        row.appendChild(cell);
+      }
+      body.appendChild(row);
+    }
+    const eventList = calendarNewPanel.querySelector('[data-calendar-month-events]'); eventList.replaceChildren();
+    calendarNewPanel.querySelector('[data-calendar-empty]').hidden = monthEvents.length > 0;
+    monthEvents.forEach(event => {
+      const li = createCalendarNode('li',event.kind === 'faith' ? 'faith-event' : 'holiday-event');
+      const time = createCalendarNode('time',null,longCalendarDate(event.date)); time.dateTime=event.date;
+      const label = createCalendarNode('span','calendar-public-event-label');
+      label.appendChild(createCalendarNode('strong',null,event.title));
+      label.appendChild(createCalendarNode('small',null,event.note));
+      li.appendChild(time); li.appendChild(label); eventList.appendChild(li);
+    });
+  };
+  if (calendarNav && monthOptions.length && calendarPrev && calendarNext && calendarMonthSelect) {
+    const changeMonth = offset => { const value=monthOptions[monthOptions.indexOf(calendarMonthSelect.value)+offset]; if(value)renderCalendarMonth(value); };
+    calendarPrev.addEventListener('click',()=>changeMonth(-1));
+    calendarNext.addEventListener('click',()=>changeMonth(1));
+    calendarMonthSelect.addEventListener('change',()=>renderCalendarMonth(calendarMonthSelect.value));
+    calendarNav.hidden=false;
+    renderCalendarMonth('2026-12');
+  }
   if (eventsCard && previews.length && eventStatus && eventTitle && eventCopy) {
     let previewIndex = previews.findIndex(event => event.previewEnd >= atlantaDate());
     if (previewIndex < 0) previewIndex = previews.length - 1;
@@ -504,7 +594,14 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   const eventFlyerDialog = document.querySelector('#events-modal');
   const eventFlyer = eventFlyerDialog?.querySelector('img[data-src]');
-  const openCalendar = () => { if (eventCalendarDialog && !eventCalendarDialog.open) eventCalendarDialog.showModal(); };
+  const openCalendar = () => {
+    if (!eventCalendarDialog || eventCalendarDialog.open) return;
+    if (monthOptions.length) {
+      const current = atlantaDate().slice(0,7);
+      renderCalendarMonth(monthOptions.includes(current) ? current : current < monthOptions[0] ? monthOptions[0] : monthOptions[monthOptions.length-1]);
+    }
+    eventCalendarDialog.showModal();
+  };
   const openEventFlyer = () => {
     if (Number.isFinite(eventEnd) && Date.now() > eventEnd) { openCalendar(); return; }
     if (!eventFlyerDialog || eventFlyerDialog.open) return;
