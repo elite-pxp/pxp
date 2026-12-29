@@ -1,5 +1,14 @@
 # PXP Website Change Log
 
+## 2026-12-29
+
+### Add Christmas and New Year to the event calendar
+
+- Marked Christmas Day (December 25, 2026) and New Year’s Day (January 1, 2027) on the calendar grid and event list, with a distinct holiday marker. January 1 is explicitly labeled in the next-month cell. Existing December events remain unchanged.
+- Visitor-facing location: Home page → Events → View Calendar.
+- Files: `index.html`, `page-2.css`, `CHANGELOG.md`.
+- Validation: Calendar date, weekday, marker, event list, stylesheet version and scoped diff checks passed. GitHub Pages deployment pending.
+
 ## 2026-12-22
 
 ### Open the December Week 4 session card
