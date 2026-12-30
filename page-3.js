@@ -4,6 +4,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const checkout = id => `https://go.poweredxprayers.com/product-details/product/${id}`;
   const collections = {
     hoodies: [
+      { title: 'Wealth Room Signature Crewneck Sweatshirt', image: 'https://files.leadconnectorhq.com/file/6b3548e2c2705b5540c3c3b9/2025-ebook-mockup-tshirt-instagram-post-1-4.png', link: 'https://go.poweredxprayers.com/product-details/product/6b353f687dd1b81e5283a255/?variant=6b353f687dd1b81e5283a276', kind: 'Sweatshirt' },
       product('Pray Hoodie', '6a8760d4ad59e6cfed695ad5.png', checkout('6a874c8628fb07750d30a3f1'), 'Hoodie'),
       product('Build Hoodie', '6a875e2ecdd4b797a35ee536.png', checkout('6a8765afdc2a3afc942b823c'), 'Hoodie'),
       product('Restored by Jesus Hoodie', '6a875a044219e7772eb0807d.png', checkout('6a8751d258536b67d4f1bac4'), 'Hoodie'),
