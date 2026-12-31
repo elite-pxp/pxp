@@ -138,7 +138,7 @@ document.addEventListener('DOMContentLoaded', () => {
       ? products.map(item => `<article class="shop-product-card"><img src="${item.image}" alt="${item.title}" loading="lazy"><div><small>${item.kind}</small><h3>${item.title}</h3><a href="${item.link}" target="_blank" rel="noopener noreferrer">View product</a></div></article>`).join('')
       : `<p class="search-empty">No products found for “${searchTerm.trim()}”. Try hoodie, T-shirt, book, or training.</p>`;
     track.classList.add(direction === 'prev' ? 'slide-prev' : 'slide-next');
-    title.textContent = searchTerm.trim() ? `Search results for “${searchTerm.trim()}”` : labels[active];
+    title.textContent = searchTerm.trim() ? `Search results for “${searchTerm.trim()}”` : 'Shop Collection';
     tabs.forEach(tab => { const selected = !searchTerm.trim() && tab.dataset.category === active; tab.classList.toggle('selected', selected); tab.setAttribute('aria-selected', String(selected)); });
     track.scrollTo({ left: 0, behavior: 'auto' });
     autoDirection = 1;
